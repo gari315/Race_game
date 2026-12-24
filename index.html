@@ -150,7 +150,7 @@
 #btnNextTire{position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right)); /* [v74] */width:52px;height:42px;font-size:10px;z-index:8;display:none}
 #pitLamp{position:fixed;top:calc(60px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#e8c832;color:#222;font-weight:800;padding:3px 14px;border-radius:6px;font-size:14px;z-index:8;display:none}
 #pitBox{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%);background:rgba(10,14,20,.88);border:2px solid #e8c832;border-radius:14px;padding:20px 34px;text-align:center;z-index:30}
-#pitTitle{font-size:30px;font-weight:800;color:#fff;letter-spacing:2px}
+#pitTitle{font-size:30px;font-weight:800;color:#fff;letter-spacing:2px}#pitBox.compact113{padding:10px 22px;background:rgba(10,14,20,.55)}#pitBox.compact113 #pitTitle{font-size:19px;letter-spacing:1px}
 #pitBarWrap{height:10px;background:rgba(255,255,255,.2);border-radius:5px;margin-top:12px;overflow:hidden}
 #pitBar{height:100%;width:0%;background:#e8c832}
 /* [v84] 順位表は高さを制限して中をスクロール（タイヤ・速度表示に被らない） */
@@ -185,8 +185,9 @@
   <div id="driftPop"></div><div id="boostBar">⚡ ERS</div>
   <div id="pitLamp">PIT</div>
   <div id="startLights" style="display:none;position:fixed;top:15%;left:50%;transform:translateX(-50%);z-index:60;background:rgba(8,8,10,.85);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px;gap:12px;align-items:center"><span style="display:block;width:30px;height:30px;border-radius:50%;background:#380c0a"></span><span style="display:block;width:30px;height:30px;border-radius:50%;background:#380c0a"></span><span style="display:block;width:30px;height:30px;border-radius:50%;background:#380c0a"></span><span style="display:block;width:30px;height:30px;border-radius:50%;background:#380c0a"></span><span style="display:block;width:30px;height:30px;border-radius:50%;background:#380c0a"></span></div>
-  <div id="scBadge104" style="display:none;position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:55;background:rgba(24,20,4,.85);border:1px solid rgba(255,200,0,.6);border-radius:999px;padding:6px 16px;align-items:center;gap:9px;color:#ffd94d;font-size:13px;font-weight:700;letter-spacing:.06em"><span style="display:block;width:11px;height:11px;border-radius:50%;background:#ffc400;box-shadow:0 0 10px 2px rgba(255,196,0,.8)"></span><span>セーフティカー中 ・ 隊列 60km/h</span></div> <!-- [v104] -->
-  <div id="notify105" style="display:none;position:fixed;bottom:172px;left:50%;transform:translateX(-50%);z-index:56;background:rgba(10,12,16,.88);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 18px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.03em;max-width:88vw;text-align:center;pointer-events:none"></div> <!-- [v105] -->
+  <div id="scBadge104" style="display:none;position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:55;background:rgba(24,20,4,.85);border:1px solid rgba(255,200,0,.6);border-radius:999px;padding:6px 16px;align-items:center;gap:9px;color:#ffd94d;font-size:13px;font-weight:700;letter-spacing:.06em"><span style="display:block;width:11px;height:11px;border-radius:50%;background:#ffc400;box-shadow:0 0 10px 2px rgba(255,196,0,.8)"></span><span>セーフティカー中 ・ 隊列 60km/h</span></div>
+  <div id="yfBadge114" style="display:none;position:fixed;top:calc(env(safe-area-inset-top) + min(104px,9.7vw) + 46px);left:50%;transform:translateX(-50%);z-index:55;background:rgba(24,20,4,.85);border:1px solid rgba(255,200,0,.6);border-radius:999px;padding:6px 16px;align-items:center;gap:9px;color:#ffd94d;font-size:13px;font-weight:700;letter-spacing:.06em"><span style="display:block;width:11px;height:11px;border-radius:50%;background:#ffc400;box-shadow:0 0 10px 2px rgba(255,196,0,.55)"></span><span>イエローフラッグ</span></div> <!-- [v114] --> <!-- [v104] -->
+  <div id="notify105" style="display:none;position:fixed;top:calc(env(safe-area-inset-top) + min(104px,9.7vw) + 10px);left:50%;transform:translateX(-50%);z-index:56;background:transparent;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);border:none;border-radius:10px;padding:4px 8px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.03em;max-width:88vw;text-align:center;pointer-events:none"></div> <!-- [v105] -->
   <div id="msgCenter"></div>
   <div id="wrongWay" class="hidden">⚠ 逆走しています</div> <!-- [v47] -->
   <div id="msgSub"></div>
@@ -5444,19 +5445,19 @@ function fullSearch(pos){
 /* ============================== SCENE ============================== */
 var container=document.getElementById('game');
 var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); // [v5] 解像感アップ（上限2）
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); /* [v128] カクつき解消のため戻す */ // [v5] 解像感アップ（上限2）
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap; // [v5] 影の縁を柔らかく
 if('outputColorSpace' in renderer&&THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace;
 else if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12; // [v5] 少し明るく、空と車体の階調を出す
+renderer.toneMappingExposure=1.18; /* [v126] */ // [v5] 少し明るく、空と車体の階調を出す
 container.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87b5d9);
-scene.fog=new THREE.Fog(0x9db8cc,300,4500); /* [v38] */
+scene.fog=new THREE.Fog(0xa8c4d8,500,6500); /* [v38][v126] 前方が見えるよう霧を遠くへ */
 var camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,0.1,12000) /* [v38] km級サーキットの視程 */;
 camera.position.set(0,6,-14);
 
@@ -5480,9 +5481,9 @@ try{
 var sun=new THREE.DirectionalLight(0xfff2dd,1.35);
 sun.position.set(120,180,60);
 sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); // [v5] 影解像度を倍に（太陽はプレイヤーを追うので範囲は従来どおり狭く、密度が上がる）
+sun.shadow.mapSize.set(1024,1024); /* [v133] 試作判定：影を軽くして60fpsを保つ */ // [v5] 影解像度を倍に（太陽はプレイヤーを追うので範囲は従来どおり狭く、密度が上がる）
 sun.shadow.radius=4; sun.shadow.normalBias=0.02;
-sun.shadow.camera.left=-60;sun.shadow.camera.right=60;sun.shadow.camera.top=60;sun.shadow.camera.bottom=-60;
+sun.shadow.camera.left=-85;sun.shadow.camera.right=85;sun.shadow.camera.top=85;sun.shadow.camera.bottom=-85; /* [v127] */
 sun.shadow.camera.near=100;sun.shadow.camera.far=380; sun.shadow.bias=-0.0004; // [v12] 深度範囲を絞って精度を上げる
 scene.add(sun); scene.add(sun.target);
 /* [v12] 太陽の追従：そのまま追うとシャドウマップの画素格子に対して中途半端な位置になり、
@@ -5503,7 +5504,8 @@ function updateSun(){
   sun.position.x+=dx; sun.position.y+=dy; sun.position.z+=dz;
   sun.target.position.x+=dx; sun.target.position.y+=dy; sun.target.position.z+=dz;
 }
-scene.add(new THREE.HemisphereLight(0xbfd9ee,0x3d4a35,0.75));
+scene.add(new THREE.HemisphereLight(0xbfd9ee,0x55684c,1.25)); /* [v132] 車が暗く見える問題への対策 */
+scene.add(new THREE.AmbientLight(0xffffff,0.32)); /* [v132] 影の中でも車が見える補助光 */ /* [v126] 影側が真っ黒にならないよう底上げ */
 
 /* [v5] 空のドーム（グラデーション＋地平線の霞）、太陽のグロー、流れる雲で空気感を出す */
 (function(){
@@ -5599,7 +5601,7 @@ function buildRibbon(halfW,y,mat,vScale){
   var m=new THREE.Mesh(geo,mat); m.receiveShadow=true; return m;
 }
 var roadTex=makeRoadTexture(); // [v5] 同じ絵を bump にも使い、アスファルトの凹凸を光で拾わせる
-var roadMat=new THREE.MeshStandardMaterial({map:roadTex,bumpMap:roadTex,bumpScale:0.12,roughness:0.9,metalness:0.0,envMapIntensity:0.3,side:THREE.DoubleSide}); // [v102] 実物の乾いたアスファルトはほぼマット（[v6] の濡れツヤは実物と違うため廃止）
+var roadMat=new THREE.MeshStandardMaterial({map:roadTex,bumpMap:roadTex,bumpScale:0.12,envMapIntensity:1.0,roughness /* [v133] 道路は環境反射あり */:0.9,metalness:0.0,envMapIntensity:0.3,side:THREE.DoubleSide}); // [v102] 実物の乾いたアスファルトはほぼマット（[v6] の濡れツヤは実物と違うため廃止）
 var shoulderMat=new THREE.MeshStandardMaterial({color:0xc9b98f,roughness:1,side:THREE.DoubleSide});
 /* [v4] 路面リボンの scene 追加は buildTrackScene() 側で行う（コース切替で作り直すため） */
 
@@ -5614,7 +5616,14 @@ function runoffTexture(kind){
   var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
   if(kind==='gravel'){ g.fillStyle='#a99c83'; g.fillRect(0,0,256,256);
     for(var i=0;i<5200;i++){ var r=Math.random(); g.fillStyle=r<0.4?'rgba(70,60,45,0.5)':(r<0.75?'rgba(230,222,200,0.5)':'rgba(140,128,105,0.55)'); g.fillRect(Math.random()*256,Math.random()*256,2.2,2.2); } }
-  else if(kind==='asphalt'){ g.fillStyle='#54565a'; g.fillRect(0,0,256,256);
+  else if(kind==='asphalt'){ g.fillStyle='#4e5054'; g.fillRect(0,0,256,256);
+    for(var p136=0;p136<7;p136++){ g.fillStyle='rgba(30,31,34,'+(0.10+Math.random()*0.14)+')';
+      g.fillRect(Math.random()*220,Math.random()*220,30+Math.random()*70,20+Math.random()*50); }
+    g.strokeStyle='rgba(22,22,25,0.5)'; g.lineWidth=1;
+    for(var c136=0;c136<14;c136++){ var cx136=Math.random()*256, cy136=Math.random()*256;
+      g.beginPath(); g.moveTo(cx136,cy136);
+      for(var s136=0;s136<5;s136++){ cx136+=(Math.random()-0.5)*46; cy136+=(Math.random()-0.5)*46; g.lineTo(cx136,cy136); }
+      g.stroke(); } /* [v136] */
     for(var i2=0;i2<2600;i2++){ var r2=Math.random(); g.fillStyle=r2<0.5?'rgba(30,30,34,0.25)':'rgba(200,200,205,0.20)'; g.fillRect(Math.random()*256,Math.random()*256,1.8,1.8); } }
   else if(kind==='green'){ g.fillStyle='#47703d'; g.fillRect(0,0,256,256);
     for(var i4=0;i4<2600;i4++){ var r4=Math.random(); g.fillStyle=r4<0.5?'rgba(24,44,20,0.25)':'rgba(196,214,180,0.18)'; g.fillRect(Math.random()*256,Math.random()*256,2,2); } } /* [v96] 緑帯（塗装面） */
@@ -5774,9 +5783,9 @@ function hole97At(i,sd){ /* [v97] その行がカメラホール内か */
 function fenceTexture97(lineColor,postColor){ /* [v102] fenceTexture と同じ描画パラメータ（目9px・線幅1.2・水平ケーブル）。支柱帯は実支柱と二重になるため廃止（postColor 引数は互換のため残す） */
   var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
   g.clearRect(0,0,256,256);
-  g.strokeStyle=lineColor; g.lineWidth=1.2;
-  for(var d=-256;d<512;d+=9){ g.beginPath(); g.moveTo(d,0); g.lineTo(d+256,256); g.stroke(); g.beginPath(); g.moveTo(d+256,0); g.lineTo(d,256); g.stroke(); }
-  g.strokeStyle=lineColor; g.lineWidth=2.2;
+  g.strokeStyle=lineColor; g.lineWidth=0.55; /* [v132] 網を細く */
+  for(var d=-256;d<512;d+=7) /* [v136] 目を細かく */{ g.beginPath(); g.moveTo(d,0); g.lineTo(d+256,256); g.stroke(); g.beginPath(); g.moveTo(d+256,0); g.lineTo(d,256); g.stroke(); }
+  g.strokeStyle=lineColor; g.lineWidth=1.0; /* [v132] */
   [2,86,170,254].forEach(function(y){ g.beginPath(); g.moveTo(0,y); g.lineTo(256,y); g.stroke(); });
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping;
   if(THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
@@ -5966,9 +5975,9 @@ function buildRunoff(){
 function fenceTexture(){ /* [v102] 本物のオンボードと比較して作り替え：実物の金網は目が細かくほぼ透明に見えるため、目を 18px→9px（沿線約0.14m）・線幅 2→1.2 にし、テクスチャ内の支柱帯（実支柱と二重になる）と上下帯を削除。代わりに実物にある水平ケーブルを3本入れた。[v90] の v80 パラメータ復帰は本件で置き換え */
   var c=document.createElement('canvas'); c.width=c.height=256; var g=c.getContext('2d');
   g.clearRect(0,0,256,256);
-  g.strokeStyle='rgba(205,212,218,0.95)'; g.lineWidth=1.2;
-  for(var d=-256;d<512;d+=9){ g.beginPath(); g.moveTo(d,0); g.lineTo(d+256,256); g.stroke(); g.beginPath(); g.moveTo(d+256,0); g.lineTo(d,256); g.stroke(); }
-  g.strokeStyle='rgba(190,196,202,0.9)'; g.lineWidth=2.2;
+  g.strokeStyle='rgba(205,212,218,0.62)'; g.lineWidth=0.55; /* [v132] 網を細く、奥が見えるように */
+  for(var d=-256;d<512;d+=7) /* [v136] 目を細かく */{ g.beginPath(); g.moveTo(d,0); g.lineTo(d+256,256); g.stroke(); g.beginPath(); g.moveTo(d+256,0); g.lineTo(d,256); g.stroke(); }
+  g.strokeStyle='rgba(190,196,202,0.55)'; g.lineWidth=1.0; /* [v132] */
   [2,86,170,254].forEach(function(y){ g.beginPath(); g.moveTo(0,y); g.lineTo(256,y); g.stroke(); });
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping;
   if(THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
@@ -5981,6 +5990,13 @@ function railTexture102(){ /* [v102] ガードレールの波板（Wビーム）
   g.fillStyle=gr; g.fillRect(0,0,256,64);
   for(var i=0;i<300;i++){ var v=Math.random(); g.fillStyle=v<0.5?'rgba(60,64,70,'+(Math.random()*0.05)+')':'rgba(255,255,255,'+(Math.random()*0.05)+')'; g.fillRect(Math.random()*256,Math.random()*64,2,1.5); }
   g.fillStyle='rgba(40,42,46,0.28)'; g.fillRect(0,0,2,64);
+  /* [v136] ボルトと継ぎ目、汚れの垂れ */
+  [18,46].forEach(function(by136){ [42,128,214].forEach(function(bx136){
+    g.fillStyle='rgba(52,55,60,0.85)'; g.beginPath(); g.arc(bx136,by136,3.2,0,7); g.fill();
+    g.fillStyle='rgba(255,255,255,0.5)'; g.beginPath(); g.arc(bx136-1,by136-1,1.2,0,7); g.fill(); }); });
+  for(var r136=0;r136<22;r136++){ var rx136=Math.random()*256;
+    g.fillStyle='rgba(96,74,52,'+(0.05+Math.random()*0.10)+')';
+    g.fillRect(rx136,Math.random()*20,2,24+Math.random()*36); }
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping;
   if(THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
   return t;
@@ -6006,7 +6022,7 @@ function buildGuardFence(){ /* [v88] フェンス描画を作り替え：v85の�
   var wallMat=new THREE.MeshStandardMaterial({map:wallTexture85(),roughness:0.95,metalness:0.0,side:THREE.DoubleSide});
   wallMat.userData.kind='wall85';
   var capMat=new THREE.MeshStandardMaterial({color:0x8f9296,roughness:0.6,metalness:0.3,side:THREE.DoubleSide});
-  var fenceMat=new THREE.MeshStandardMaterial({map:fenceTexture(),alphaTest:0.15,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); /* [v90] alphaTest・roughness・metalness も v80 の値に復帰（alphaTest 0.32 は遠距離で金網テクセルが間引かれベール化を抑える） */
+  var fenceMat=new THREE.MeshStandardMaterial({map:fenceTexture(),alphaTest:0.06,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); /* [v90] alphaTest・roughness・metalness も v80 の値に復帰（alphaTest 0.32 は遠距離で金網テクセルが間引かれベール化を抑える） */
   fenceMat.userData.kind='fence';
   var railMat=new THREE.MeshStandardMaterial({map:railTexture102(),roughness:0.38,metalness:0.5,side:THREE.DoubleSide}); /* [v102] 波板テクスチャ */ /* [v90] ガードレール上段の色・質感を v80 の railTop に復帰（[v88] の一段配色から変更） */
   railMat.userData.kind='rail88';
@@ -6018,8 +6034,8 @@ function buildGuardFence(){ /* [v88] フェンス描画を作り替え：v85の�
   tecMat.userData.kind='tecpro88';
   var fenceMat97G=null, fenceMat97B=null, spongeMat97=null, tireMat97=null; /* [v97] 鈴鹿専用マテリアル（緑／黒の金網、スポンジ、タイヤ質感） */
   if(courseIdx===0){
-    fenceMat97G=new THREE.MeshStandardMaterial({map:fenceTexture97('rgba(96,150,105,0.95)','#3f5a44'),alphaTest:0.15,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); fenceMat97G.userData.kind='fence97';
-    fenceMat97B=new THREE.MeshStandardMaterial({map:fenceTexture97('rgba(52,55,58,0.95)','#26282a'),alphaTest:0.15,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); fenceMat97B.userData.kind='fence97';
+    fenceMat97G=new THREE.MeshStandardMaterial({map:fenceTexture97('rgba(96,150,105,0.95)','#3f5a44'),alphaTest:0.06,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); fenceMat97G.userData.kind='fence97';
+    fenceMat97B=new THREE.MeshStandardMaterial({map:fenceTexture97('rgba(52,55,58,0.95)','#26282a'),alphaTest:0.06,roughness:0.6,metalness:0.3,side:THREE.DoubleSide}); fenceMat97B.userData.kind='fence97';
   }
   spongeMat97=new THREE.MeshStandardMaterial({color:0xd8cf9e,roughness:0.9,metalness:0.0,side:THREE.DoubleSide}); spongeMat97.userData.kind='sponge97'; /* [v99] スポンジ／タイヤ素材は全コースで生成 */
   tireMat97=new THREE.MeshStandardMaterial({map:tyreTex97(),roughness:0.95,metalness:0.0,side:THREE.DoubleSide}); tireMat97.userData.kind='tire97';
@@ -6047,6 +6063,15 @@ function buildGuardFence(){ /* [v88] フェンス描画を作り替え：v85の�
       for(var r3=0;r3<rows;r3++){ var smx=0, smz=0, wts=[1,2,3,2,1];
         for(var kw=-2;kw<=2;kw++){ var ri=((r3+kw)%rows+rows)%rows, wgt=wts[kw+2]; smx+=ox[ri]*wgt; smz+=oz[ri]*wgt; }
         bx[r3]=smx/9; bz[r3]=smz/9; } }
+    /* [v135] 平滑化で内側に切り込んだフェンス点を、路面端の外へ押し戻す */
+    for(var r6=0;r6<rows;r6++){ var i6=(r6*step)%SAMPLES, p6=pts[i6], n6=SN[i6];
+      var lat6=(bx[r6]-p6.x)*n6.x+(bz[r6]-p6.z)*n6.z;
+      var minLat6=sd*(halfAtIdx(i6)+0.55);
+      if(sd>0 ? lat6<minLat6 : lat6>minLat6){ var d6=minLat6-lat6; bx[r6]+=n6.x*d6; bz[r6]+=n6.z*d6; }
+      var need6=halfAtIdx(i6)+0.4, e6=1e9;
+      for(var k6=-30;k6<=30;k6+=3){ var q6=pts[((i6+k6)%SAMPLES+SAMPLES)%SAMPLES];
+        var dd6=Math.hypot(bx[r6]-q6.x,bz[r6]-q6.z); if(dd6<e6)e6=dd6; }
+      if(e6<need6){ var d62=(need6-e6+0.4)*sd; bx[r6]+=n6.x*d62; bz[r6]+=n6.z*d62; } /* [v135] 曲率で弦が内側に入る分も押し出す */ }
     /* [v55] 平滑化後のフェンス点が他区間の路面の上に来る行は沈める */
     var buryRow=[];
     for(var r5=0;r5<rows;r5++){ var i5=(r5*step)%SAMPLES, p5=pts[i5], ti5=tangentAt(i5), b5=false;
@@ -6055,9 +6080,9 @@ function buildGuardFence(){ /* [v88] フェンス描画を作り替え：v85の�
           var arr5=_gHash[a5+':'+c5]; if(!arr5) continue;
           for(var j5=0;j5<arr5.length;j5++){ var jj5=arr5[j5];
             var dd5=Math.abs(jj5-i5); if(dd5>SAMPLES/2)dd5=SAMPLES-dd5;
-            if(dd5<=25){ var tj5=tangentAt(jj5); if(ti5.x*tj5.x+ti5.z*tj5.z>0.5) continue; }
+            if(dd5<=8) continue; /* [v135] 近傍の同区間だけ除外。折り返しの他レッグは沈める */
             var op5=pts[jj5], dx5=op5.x-bx[r5], dz5=op5.z-bz[r5];
-            if(dx5*dx5+dz5*dz5<32.5 && Math.abs(op5.y-p5.y)<3){ b5=true; break; }
+            var _hb135=halfAtIdx(jj5)+1.0; if(dx5*dx5+dz5*dz5<_hb135*_hb135 && Math.abs(op5.y-p5.y)<3){ b5=true; break; } /* [v135] */
           }
         }
       }
@@ -6113,7 +6138,7 @@ function buildGuardFence(){ /* [v88] フェンス描画を作り替え：v85の�
       if(code==='A'){ wallBase(tA,tB); capStrip(tA,tB); meshStripM(tA,tB,1.04,4.3,mMat97,0); }
       else if(code==='B'){ rails(tA,tB); meshStripM(tA,tB,0.86,3.5,mMat97,0); } /* [v97] 金網の高さ 3.3→3.5（実物の標準高） */
       else if(code==='C'){ rails(tA,tB); }
-      else if(code==='D'){ wallBase(tA,tB); capStrip(tA,tB); }
+      else if(code==='D'){ wallBase(tA,tB); capStrip(tA,tB); if(courseIdx===2) meshStripM(tA,tB,1.04,3.2,mMat97,0.35); } /* [v135] モナコは金網付き */
       else if(code==='E'){ stripRows(tA,tB,groundY,function(fr,i,vx,vz,p){ return p.y+0.92; },tireMat97,false,true,'tire'); } /* [v99] タイヤ質感とUVは全コース共通 */
       else if(code==='F'){ stripRows(tA,tB,groundY,function(fr,i,vx,vz,p){ return p.y+1.0; },tecMat,false,false,'tecpro'); }
       else if(code==='P'){ wallBase(tA,tB); capStrip(tA,tB); } /* [v97] ピットウォール */
@@ -6540,6 +6565,15 @@ function kerbTex96(){ /* [v96] 縁石の赤白テクスチャ。[v98] 512x64化�
   var g=c.getContext('2d');
   g.fillStyle='#e8e4da'; g.fillRect(0,0,512,64);
   g.fillStyle='#c0272d'; g.fillRect(256,0,256,64);
+  /* [v136] 摩耗・汚れ・継ぎ目 */
+  for(var i136=0;i136<2600;i136++){ var v136=Math.random();
+    g.fillStyle=v136<0.45?'rgba(40,38,36,'+(0.05+Math.random()*0.16)+')':'rgba(255,255,255,'+(0.04+Math.random()*0.10)+')';
+    g.fillRect(Math.random()*512,Math.random()*64,2,1); }
+  for(var t136=0;t136<26;t136++){ g.fillStyle='rgba(25,25,28,'+(0.10+Math.random()*0.18)+')';
+    g.beginPath(); g.ellipse(Math.random()*512,8+Math.random()*48,18+Math.random()*42,3+Math.random()*5,0,0,7); g.fill(); }
+  g.fillStyle='rgba(0,0,0,0.28)'; g.fillRect(0,0,3,64); g.fillRect(256,0,3,64);
+  g.fillStyle='rgba(0,0,0,0.20)'; g.fillRect(0,58,512,6);
+  g.fillStyle='rgba(255,255,255,0.16)'; g.fillRect(0,0,512,4);
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8;
   if(THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
   return t;
@@ -6955,6 +6989,10 @@ function updateGroundMaterial96(){ /* [v96] 地面プレーンのマテリアル
 }
 
 function buildLandmarks(theme){
+  /* [v124] モナコは市街地なので地面の緑を弱める（他コースは元に戻す） */
+  if(typeof ground!=='undefined'&&ground&&ground.material&&ground.material.color){
+    ground.material.color.setHex(theme==='monaco'?0xa9a894:0xb9c4a4);
+  }
   var G=new THREE.Group(); trackGroup.add(G);
   function nearTrack(x,z,minD){ var st=Math.max(1,Math.floor(SAMPLES/700)); for(var i=0;i<SAMPLES;i+=st){ var dx=pts[i].x-x, dz=pts[i].z-z; if(dx*dx+dz*dz<minD*minD) return true; } return false; }
   function box(w,h,d,mat,x,y,z,ry){ var fit=boxFit(x,z,ry||0,w,d,y-h/2,h); if(!fit) return null; var m=new THREE.Mesh(new THREE.BoxGeometry(w*fit.s,h,d*fit.s),mat); m.position.set(fit.x,y,fit.z); if(ry) m.rotation.y=ry; m.castShadow=true; G.add(m); return m; }
@@ -7083,16 +7121,90 @@ function buildLandmarks(theme){
        入り込んでいた（test100 の幾何監査で検出）。富士山は v61 の実測配置だけに一本化する */
     forest(90,150);
   }
+  var palmGeo128=null, pineGeo128=null; /* [v128] ブロック外からも使うため外側で宣言 */
   if(theme==='monaco'){
     /* [v67] モナコの背景：OSMの建物形状から実測配置（出典 f1-monaco-ref/monaco_features.json）。
        コースに接する市街地の建物73棟を、実測の位置・寸法・高さ（高さタグ優先、無いものは面積から推定）で配置し、
        街の壁として再現。カジノ広場の複合施設は個別造形。港の水面とヨットは従来要素を新ラインの位置で維持 */
-    var creamM=new THREE.MeshStandardMaterial({color:0xe8dcc4,roughness:0.9});
-    var sandM=new THREE.MeshStandardMaterial({color:0xdfc9a8,roughness:0.9});
-    var stoneM=new THREE.MeshStandardMaterial({color:0xcfb49a,roughness:0.95});
+    /* [v122] 景色の作り込み：窓格子テクスチャ＋パステル色のばらつきで「街の壁」に見せる（今の雰囲気のまま密度と質感を上げる） */
+    function facadeTex122(){ var c=document.createElement('canvas'); c.width=c.height=512; var g=c.getContext('2d');
+      /* [v127] 最高品質：512px、バルコニー・手すり・シャッター・汚れまで描き込む */
+      g.fillStyle='#f6f1e4'; g.fillRect(0,0,512,512);
+      for(var n127=0;n127<2600;n127++){ var v127=Math.random();
+        g.fillStyle=v127<0.5?'rgba(150,130,105,0.05)':'rgba(255,252,244,0.06)';
+        g.fillRect(Math.random()*512,Math.random()*512,3,3); }
+      for(var ry=0;ry<4;ry++) for(var rx=0;rx<4;rx++){ var x=rx*128, y=ry*128;
+        g.fillStyle='rgba(120,100,80,0.40)'; g.fillRect(x,y+116,128,5); /* 階の境目 */
+        g.fillStyle='rgba(90,75,60,0.18)'; g.fillRect(x,y+121,128,7); /* 庇の影 */
+        g.fillStyle='#e8e0cc'; g.fillRect(x+26,y+14,76,92); /* 窓枠 */
+        var lit=((rx*7+ry*13)%5===0);
+        var grad127=g.createLinearGradient(x+32,y+20,x+96,y+100);
+        if(lit){ grad127.addColorStop(0,'#a8c2d4'); grad127.addColorStop(1,'#5d7d94'); }
+        else { grad127.addColorStop(0,'#46586a'); grad127.addColorStop(0.5,'#2e3d4d'); grad127.addColorStop(1,'#1f2a36'); }
+        g.fillStyle=grad127; g.fillRect(x+32,y+20,64,80); /* 窓ガラス */
+        g.fillStyle='rgba(255,255,255,0.35)'; g.fillRect(x+32,y+20,64,10);
+        g.fillStyle='rgba(255,255,255,0.14)';
+        g.beginPath(); g.moveTo(x+40,y+100); g.lineTo(x+72,y+20); g.lineTo(x+88,y+20); g.lineTo(x+56,y+100); g.fill();
+        g.fillStyle='#d8cdb2'; g.fillRect(x+61,y+20,6,80); /* 中央の桟 */
+        if((rx+ry)%2===0){ /* シャッター（半開き） */
+          g.fillStyle='rgba(140,150,145,0.85)'; g.fillRect(x+32,y+20,64,26);
+          g.fillStyle='rgba(70,80,78,0.5)';
+          for(var sl127=0;sl127<5;sl127++) g.fillRect(x+32,y+24+sl127*5,64,2);
+        }
+        g.fillStyle='#cbbfa4'; g.fillRect(x+22,y+106,84,7); /* 窓台 */
+        /* バルコニー：床スラブ＋手すり */
+        g.fillStyle='rgba(80,68,54,0.30)'; g.fillRect(x+14,y+118,100,6);
+        g.fillStyle='#b7a888'; g.fillRect(x+14,y+112,100,7);
+        g.fillStyle='rgba(60,58,60,0.85)';
+        g.fillRect(x+16,y+88,96,3);
+        for(var bl127=0;bl127<9;bl127++) g.fillRect(x+18+bl127*11,y+88,2.4,24);
+      }
+      /* [v133] 試作v2の質感：壁の汚れの垂れ、階ごとの陰影、1階店舗帯 */
+      for(var gr133=0;gr133<46;gr133++){
+        var gx133=Math.random()*512, gw133=3+Math.random()*9, gh133=40+Math.random()*150;
+        var grd133=g.createLinearGradient(0,0,0,gh133);
+        grd133.addColorStop(0,'rgba(96,84,66,0.20)'); grd133.addColorStop(1,'rgba(96,84,66,0)');
+        g.save(); g.translate(gx133,Math.random()*300); g.fillStyle=grd133; g.fillRect(0,0,gw133,gh133); g.restore();
+      }
+      for(var sh133=0;sh133<4;sh133++){
+        var sy133=sh133*128;
+        var sgr133=g.createLinearGradient(0,sy133,0,sy133+128);
+        sgr133.addColorStop(0,'rgba(70,58,44,0.16)'); sgr133.addColorStop(0.25,'rgba(70,58,44,0)');
+        sgr133.addColorStop(1,'rgba(70,58,44,0.10)');
+        g.fillStyle=sgr133; g.fillRect(0,sy133,512,128);
+      }
+      /* 1階店舗帯：暗いガラス＋庇の帯（タイル下段） */
+      g.fillStyle='#232a30'; g.fillRect(0,448,512,64);
+      for(var st133=0;st133<4;st133++){
+        var sx133=st133*128;
+        var stg133=g.createLinearGradient(sx133,452,sx133+128,512);
+        stg133.addColorStop(0,'#5d7d94'); stg133.addColorStop(0.5,'#2c3e4c'); stg133.addColorStop(1,'#1a242e');
+        g.fillStyle=stg133; g.fillRect(sx133+8,456,112,52);
+        g.fillStyle='rgba(255,255,255,0.28)'; g.fillRect(sx133+8,456,112,7);
+        g.fillStyle='#8a4a3a'; g.fillRect(sx133+4,444,120,9); /* 庇 */
+      }
+      var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8;
+      if(THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
+      return t; }
+    var facade122=facadeTex122();
+    var cityPal122=[0xf3ead8,0xeed9b8,0xe8c9a8,0xe6b8a2,0xdfa08e,0xf0e2c8,0xdcc7a8,0xe9d3c0];
+    var cityMats122=cityPal122.map(function(col){ return new THREE.MeshStandardMaterial({map:facade122,color:col,roughness:0.9,envMapIntensity:0}); }); /* [v133] 建物は環境反射なし */
+    var roofPal122=[0xb5654a,0x9c6b52,0x8a8d90];
+    var roofMats122=roofPal122.map(function(col){ return new THREE.MeshStandardMaterial({color:col,roughness:0.95}); });
     var CS=lmAt(0.328,-1,34); /* カジノ広場の複合施設（実測 97x28m） */
-    box(92,17,26,creamM,CS.x,CS.y+6.5,CS.z,CS.h); /* [v68] 高さは正面の路面基準 */
-    box(30,24,24,sandM,CS.x,CS.y+10,CS.z,CS.h); /* [v68] */
+    var casinoTex122=facade122.clone(); casinoTex122.needsUpdate=true; casinoTex122.repeat.set(7,1.4);
+    var casinoM122=new THREE.MeshStandardMaterial({map:casinoTex122,color:0xf3ead8,roughness:0.85});
+    box(92,17,26,casinoM122,CS.x,CS.y+6.5,CS.z,CS.h); /* [v68] 高さは正面の路面基準 */
+    box(30,24,24,casinoM122,CS.x,CS.y+10,CS.z,CS.h); /* [v68] */
+    box(92,22,26,casinoM122,CS.x,CS.y-13,CS.z,CS.h); /* [v124] 浮き防止スカート */
+    { /* [v122] カジノのドーム屋根（青緑） */
+      var dome122=new THREE.Mesh(new THREE.SphereGeometry(10,20,12,0,Math.PI*2,0,Math.PI/2),
+        new THREE.MeshStandardMaterial({color:0x4f8a7d,roughness:0.55,metalness:0.15}));
+      dome122.name='casinoDome122'; dome122.position.set(CS.x,CS.y+21.5,CS.z); dome122.castShadow=true; G.add(dome122);
+      var lant122=new THREE.Mesh(new THREE.CylinderGeometry(1.6,2.2,4,10),
+        new THREE.MeshStandardMaterial({color:0xe8dcc4,roughness:0.8}));
+      lant122.position.set(CS.x,CS.y+32.5,CS.z); G.add(lant122);
+    }
     var CITYBOX_MONACO=[
 [0.4450,1,17,13,13,3],
 [0.3035,-1,17,35,18,22],
@@ -7166,32 +7278,844 @@ function buildLandmarks(theme){
 [0.1028,1,74,18,11,13],
 [0.4051,-1,74,110,34,6],
 [0.1463,1,75,18,18,16],
-[0.4281,1,75,27,17,32]
+[0.4281,1,75,27,17,32],
+/* [v124] 左側の実在建物（OSM実測 monaco_features.json）。ボーリバージュ（frac0.1〜0.2）左側は
+   本物も70m以内に建物ゼロで、港へ下る斜面と木々が正しい。マスネ〜カジノ手前には左にも建物がある */
+[0.0435,-1,19,26,13,14],
+[0.2394,-1,18,44,14,13],
+[0.2515,-1,18,32,14,16],
+[0.2817,-1,22,50,21,18],
+[0.2950,-1,21,28,17,16],
+[0.3797,-1,17,13,13,12],
+[0.5369,-1,29,29,10,16],
+[0.5514,-1,24,41,21,26],
+[0.7461,-1,26,69,28,14],
+[0.8017,-1,16,15,10,12],
+[0.9565,-1,28,10,8,10]
 ];
-    var cmPos=[[],[],[]];
+    /* [v122] 建物群は色ごとに結合し、窓テクスチャのUVを実寸（窓間隔約3m・階高約3.2m）で張る。屋根キャップも別結合 */
+    var cityGeo122=cityPal122.map(function(){ return {pos:[],nor:[],uv:[],idx:[]}; });
+    var roofGeo122=roofPal122.map(function(){ return {pos:[],nor:[],uv:[],idx:[]}; });
+    function pushBox122(store,cx,cy,cz,hd,len,hh,wid,uvScale){
+      var c=Math.cos(hd), sn=Math.sin(hd), L=len/2, H=hh/2, Wd=wid/2;
+      var faces=[ /* [法線, 4隅(符号), u寸法, v寸法] */
+        [[0,0,1],[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],len,hh],
+        [[0,0,-1],[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],len,hh],
+        [[1,0,0],[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],wid,hh],
+        [[-1,0,0],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],wid,hh],
+        [[0,1,0],[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],len,wid],
+        [[0,-1,0],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],len,wid]
+      ];
+      faces.forEach(function(f){
+        var base=store.pos.length/3;
+        var nx=f[0][0]*c+f[0][2]*sn, nz=-f[0][0]*sn+f[0][2]*c;
+        f[1].forEach(function(cn,k){
+          var lx=cn[0]*L, ly=cn[1]*H, lz=cn[2]*Wd;
+          store.pos.push(cx+lx*c+lz*sn, cy+ly, cz-lx*sn+lz*c);
+          store.nor.push(nx,f[0][1],nz);
+          store.uv.push((k===1||k===2)?f[2]/uvScale:0,(k>=2)?f[3]/(uvScale*1.07):0);
+        });
+        store.idx.push(base,base+1,base+2,base,base+2,base+3);
+      });
+    }
+    /* [v125] 食い込みガード：建物の四隅が、折り返して近づく別区間の路面（半幅+2.5m）に入るセグメントは置かない。
+       実機写真でコースを塞ぐ建物があった（中心線から2.2mまで接近） */
+    var _smpGrid125=new Map();
+    for(var _si125=0;_si125<SAMPLES;_si125+=2){
+      var _k125=Math.floor(pts[_si125].x/25)+':'+Math.floor(pts[_si125].z/25);
+      var _arr125=_smpGrid125.get(_k125); if(!_arr125){ _arr125=[]; _smpGrid125.set(_k125,_arr125); }
+      _arr125.push(_si125);
+    }
+    function intrudes125(cx,cz,hd,len,wid,topY,botY){
+      var c=Math.cos(hd), sn=Math.sin(hd);
+      var corners=[[-1,-1],[1,-1],[-1,1],[1,1],[0,0]];
+      for(var ci=0;ci<corners.length;ci++){
+        var lx=corners[ci][0]*len/2, lz=corners[ci][1]*wid/2;
+        var wx=cx+lx*c+lz*sn, wz=cz-lx*sn+lz*c;
+        var gx=Math.floor(wx/25), gz=Math.floor(wz/25);
+        for(var ax=gx-1;ax<=gx+1;ax++) for(var az=gz-1;az<=gz+1;az++){
+          var arr=_smpGrid125.get(ax+':'+az); if(!arr) continue;
+          for(var j=0;j<arr.length;j++){
+            var p=pts[arr[j]];
+            if(p.y>topY||p.y<botY) continue;
+            var dx=p.x-wx, dz=p.z-wz, lim=halfAtIdx(arr[j])+2.5;
+            if(dx*dx+dz*dz<lim*lim) return true;
+          }
+        }
+      }
+      return false;
+    }
     CITYBOX_MONACO.forEach(function(b,bi){
-      var hh=b[5], arr=cmPos[bi%3];
+      return; /* [v134] 旧生成は停止、新システムへ */
+      if(b[0]>0.450&&b[0]<0.545) return; /* [v129] トンネル区間はフェアモント一体型 */
+      var hh=b[5];
       var nseg=Math.max(1,Math.ceil(b[3]/28)); /* [v68] 分割＋フェンス内側チェック */
       for(var sg=0;sg<nseg;sg++){
         var A=lmAt(b[0]+((sg-(nseg-1)/2)*(b[3]/nseg))/TRACK_LEN,b[1],b[2]);
         var gy=groundHeightAt(A.x,A.z);
         if(b[2]<=45 && Math.abs(A.y-gy)>6) gy=A.y-1.5; /* [v68] 折り重なり区間では正面の路面の高さを地盤とする */
         var fit=boxFit(A.x,A.z,A.h,b[3]/nseg,b[4],gy,hh); if(!fit) continue;
-        var cy=gy+hh/2;
-        var c=Math.cos(A.h), s=Math.sin(A.h), L=(b[3]/nseg)*fit.s/2, W=b[4]*fit.s/2, H=hh/2;
-        for(var sx=-1;sx<=1;sx+=2) for(var sy=-1;sy<=1;sy+=2) for(var sz=-1;sz<=1;sz+=2){
-          var lx=sx*L, ly=sy*H, lz=sz*W;
-          arr.push(fit.x+lx*c+lz*s, cy+ly, fit.z-lx*s+lz*c);
-        }
+        /* [v124] モナコは高低差が大きく、建物の底が下の路面より最大21m浮いていた。
+           上端はそのまま下へ30m伸ばし、斜面に建物が続く形にして浮きを消す */
+        if(intrudes125(fit.x,fit.z,A.h,(b[3]/nseg)*fit.s,b[4]*fit.s,gy+hh,gy-30)) continue; /* [v125] */
+        var cy=gy+hh/2-15;
+        pushBox122(cityGeo122[bi%cityPal122.length],fit.x,cy,fit.z,A.h,(b[3]/nseg)*fit.s,hh+30,b[4]*fit.s,12);
+        pushBox122(roofGeo122[bi%roofPal122.length],fit.x,gy+hh+0.35,fit.z,A.h,(b[3]/nseg)*fit.s+0.9,0.7,b[4]*fit.s+0.9,12);
       }
     });
-    function cmMesh(posArr,mat){ if(!posArr.length) return; var vs=new Float32Array(posArr), nv=vs.length/3, idx=[]; for(var q=0;q<nv;q+=8){ var b8=q; idx.push(b8,b8+1,b8+2,b8+2,b8+1,b8+3, b8+4,b8+6,b8+5,b8+5,b8+6,b8+7, b8,b8+4,b8+1,b8+1,b8+4,b8+5, b8+2,b8+3,b8+6,b8+6,b8+3,b8+7, b8,b8+2,b8+4,b8+4,b8+2,b8+6, b8+1,b8+5,b8+3,b8+3,b8+5,b8+7); } var gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.BufferAttribute(vs,3)); gg.setIndex(idx); gg.computeVertexNormals(); var mm=new THREE.Mesh(gg,mat); mm.castShadow=true; G.add(mm); }
-    cmMesh(cmPos[0],creamM); cmMesh(cmPos[1],sandM); cmMesh(cmPos[2],stoneM);
-    var W=lmAt(0.78,-1,235);
-    var water=new THREE.Mesh(new THREE.PlaneGeometry(620,340),new THREE.MeshStandardMaterial({color:0x2a6db0,roughness:0.35,metalness:0.1}));
-    water.rotation.x=-Math.PI/2; water.rotation.z=W.h; water.position.set(W.x,0.25,W.z); G.add(water);
+    function mergedMesh122(store,mat,name){
+      if(!store.pos.length) return;
+      var gg=new THREE.BufferGeometry();
+      gg.setAttribute('position',new THREE.Float32BufferAttribute(store.pos,3));
+      gg.setAttribute('normal',new THREE.Float32BufferAttribute(store.nor,3));
+      gg.setAttribute('uv',new THREE.Float32BufferAttribute(store.uv,2));
+      gg.setIndex(store.idx);
+      var m=new THREE.Mesh(gg,mat); m.name=name; m.castShadow=true; m.receiveShadow=true; G.add(m);
+    }
+    /* [v128] 建物配置の密度・奥行き：既存建物の後ろに後列を置き、街の厚みを作る。
+       向きに小さなばらつきを付け、コースに沿った一列配置の単調さを消す */
+    CITYBOX_MONACO.forEach(function(b,bi){
+      return; /* [v134] 旧後列は停止 */
+      if(bi%2===1) return;
+      if(b[0]>0.440&&b[0]<0.555) return; /* [v129] トンネル区間の後列も置かない */
+      var hh=b[5]*0.85+6;
+      var A=lmAt(b[0],b[1],b[2]+24);
+      var gy=groundHeightAt(A.x,A.z);
+      if(b[2]<=45 && Math.abs(A.y-gy)>6) gy=A.y-1.5;
+      var jitter=((bi*37)%10-5)*0.012;
+      var len=b[3]*0.9, wid=b[4];
+      if(intrudes125(A.x,A.z,A.h+jitter,len,wid,gy+hh,gy-30)) return;
+      pushBox122(cityGeo122[(bi+3)%cityPal122.length],A.x,gy+hh/2-15,A.z,A.h+jitter,len,hh+30,wid,12);
+      pushBox122(roofGeo122[(bi+1)%roofPal122.length],A.x,gy+hh+0.35,A.z,A.h+jitter,len+0.9,0.7,wid+0.9,12);
+    });
+    /* ボーリバージュ〜マスネ右側の隙間を埋めて街の壁を連続させる */
+    for(var gf128=0.05;gf128<0.36;gf128+=0.018){ break; /* [v134] 旧隙間埋め停止 */
+      var near128=CITYBOX_MONACO.some(function(b){ return b[1]>0&&Math.abs(b[0]-gf128)<0.014; });
+      if(near128) continue;
+      var gA128=lmAt(gf128,1,21);
+      var ggy128=groundHeightAt(gA128.x,gA128.z);
+      if(Math.abs(gA128.y-ggy128)>6) ggy128=gA128.y-1.5;
+      var gh128=15+((Math.round(gf128*1000)*29)%14);
+      if(intrudes125(gA128.x,gA128.z,gA128.h,42,16,ggy128+gh128,ggy128-30)) continue;
+      var gbi128=Math.round(gf128*1000);
+      pushBox122(cityGeo122[gbi128%cityPal122.length],gA128.x,ggy128+gh128/2-15,gA128.z,gA128.h,42,gh128+30,16,12);
+      pushBox122(roofGeo122[gbi128%roofPal122.length],gA128.x,ggy128+gh128+0.35,gA128.z,gA128.h,42.9,0.7,16.9,12);
+    }
+    cityGeo122.forEach(function(st,i){ mergedMesh122(st,cityMats122[i],'cityMesh122'); });
+    roofGeo122.forEach(function(st,i){ mergedMesh122(st,roofMats122[i],'roofMesh122'); });
+    { /* [v122] ピットビルとメインスタンド（S/F） */
+      var whiteM122=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:0.6});
+      var glassM122=new THREE.MeshStandardMaterial({color:0x2c4a63,roughness:0.3,metalness:0.3});
+      var concM122=new THREE.MeshStandardMaterial({color:0xb9bdc2,roughness:0.9});
+      function grp122(fr,sd,off){ var A=lmAt(fr,sd,off); var g2=new THREE.Group();
+        g2.position.set(A.x,groundHeightAt(A.x,A.z)-0.3,A.z); g2.rotation.y=A.h; G.add(g2); return g2; }
+      function bx122(parent,w,h,d,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+        m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m; }
+      var pb122=grp122(0.0,-1,34); pb122.name='pitBld122';
+      bx122(pb122,190,13,20,whiteM122,0,6.5,0);
+      bx122(pb122,190,3.2,0.6,glassM122,0,8.8,10.2);
+      bx122(pb122,194,0.8,23,concM122,0,13.4,0);
+      for(var gd122=0;gd122<12;gd122++) bx122(pb122,11,4.6,0.4,concM122,-82.5+gd122*15,2.3,10.2);
+      bx122(pb122,190,14,20,concM122,0,-7,0); /* [v124] 浮き防止スカート */
+      fitGroup(pb122,0.0,-1);
+      var crowdC122=document.createElement('canvas'); crowdC122.width=256; crowdC122.height=64;
+      var cg122=crowdC122.getContext('2d'); cg122.fillStyle='#3a4149'; cg122.fillRect(0,0,256,64);
+      var crowdCols122=['#d23b2e','#e8c33a','#3a6ad2','#f2f2f2','#e87ab0','#3aa655'];
+      for(var cd122=0;cd122<2600;cd122++){ cg122.fillStyle=crowdCols122[cd122%6];
+        cg122.fillRect((cd122*37)%256,(cd122*53)%64,2.4,2.4); }
+      var crowdTex122=new THREE.CanvasTexture(crowdC122);
+      crowdTex122.wrapS=crowdTex122.wrapT=THREE.RepeatWrapping; crowdTex122.repeat.set(10,1);
+      if(THREE.SRGBColorSpace) crowdTex122.colorSpace=THREE.SRGBColorSpace;
+      var crowdM122=new THREE.MeshStandardMaterial({map:crowdTex122,roughness:0.95});
+      var ms122=grp122(0.0,1,36); ms122.name='grandStand122';
+      for(var ti122=0;ti122<4;ti122++){
+        bx122(ms122,150,3.0,6.5,concM122,0,1.5+ti122*2.8,-9.75+ti122*6.5);
+        bx122(ms122,150,2.6,0.5,crowdM122,0,2.8+ti122*2.8,-12.6+ti122*6.5);
+      }
+      bx122(ms122,154,0.7,30,whiteM122,0,16.5,2);
+      for(var cp122=0;cp122<5;cp122++) bx122(ms122,1.1,6,1.1,concM122,-70+cp122*35,13.5,14);
+      bx122(ms122,150,14,26,concM122,0,-7,2); /* [v124] 浮き防止スカート */
+      fitGroup(ms122,0.0,1);
+    }
+    /* [v129] 港：出口〜シケイン〜タバック〜プールの左側は港（水面＋岸壁）。
+       コースの曲線に沿った水面リボンで、建物や壁で塞がない */
+    {
+      var waterM129=new THREE.MeshStandardMaterial({color:0x1f6fae,roughness:0.22,metalness:0.15,side:THREE.DoubleSide});
+      var pos129=[],idx129=[];
+      var HSTEPS=70;
+      for(var hi129=0;hi129<=HSTEPS;hi129++){
+        var hfr129=0.515+(0.86-0.515)*hi129/HSTEPS;
+        var hin129=hfr129<0.64?17:(hfr129<0.68?17+(hfr129-0.64)/0.04*27:44);
+        var hA129=lmAt(hfr129,-1,hin129), hB129=lmAt(hfr129,-1,170);
+        pos129.push(hA129.x,0.25,hA129.z,hB129.x,0.25,hB129.z);
+        if(hi129<HSTEPS){ var hb129=hi129*2; idx129.push(hb129,hb129+1,hb129+2,hb129+1,hb129+3,hb129+2); }
+      }
+      var hg129=new THREE.BufferGeometry();
+      hg129.setAttribute('position',new THREE.Float32BufferAttribute(pos129,3));
+      hg129.setIndex(idx129); hg129.computeVertexNormals();
+      var harbor129=new THREE.Mesh(hg129,waterM129); harbor129.name='harbor129'; G.add(harbor129);
+    }
+    /* [v122] 港のヨット群：船体＋キャビン＋マスト */
     var boatM=new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:0.5});
-    for(var bo=0;bo<7;bo++){ var BB=lmAt(0.64+bo*0.038,-1,110+((bo*61)%130)); box(9,2.2,3.4,boatM,BB.x,0.9,BB.z,BB.h+0.4); }
+    var mastM122=new THREE.MeshStandardMaterial({color:0x8a8d90,roughness:0.6});
+    for(var bo=0;bo<11;bo++){
+      var BB=lmAt(0.535+bo*0.028,-1,34+((bo*67)%70)); /* [v129] ヨットを港の近くへ */
+      var yg122=new THREE.Group(); yg122.name='yacht122';
+      yg122.position.set(BB.x,0.25,BB.z); yg122.rotation.y=BB.h+0.4+(bo%3)*0.35; G.add(yg122);
+      var hull122=new THREE.Mesh(new THREE.BoxGeometry(13,2.4,3.8),boatM); hull122.position.y=1.0; yg122.add(hull122);
+      var cab122=new THREE.Mesh(new THREE.BoxGeometry(6.5,1.9,3.2),boatM); cab122.position.set(-0.8,3.0,0); yg122.add(cab122);
+      var mast122=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.13,11,6),mastM122);
+      mast122.position.set(2.6,7.4,0); yg122.add(mast122);
+    }
+    /* [v129] トンネル作り直し（本人の実機写真判定を受けて全面改修）：
+       実物はフェアモント・ホテルの真下を通り、上の建物はホテルと一体。
+       壁・天井・照明は中心線に沿った連続リボンで作り、板の寄せ集めの隙間をなくす */
+    {
+      function strip129(f0,f1,steps,ptFn,mat,name){
+        var pos=[],nor=[],uv=[],idx=[];
+        for(var i=0;i<=steps;i++){
+          var fr=f0+(f1-f0)*i/steps;
+          var pr=ptFn(fr);
+          pos.push(pr[0][0],pr[0][1],pr[0][2],pr[1][0],pr[1][1],pr[1][2]);
+          nor.push(0,1,0,0,1,0);
+          uv.push(fr*TRACK_LEN/12,0,fr*TRACK_LEN/12,1);
+          if(i<steps){ var b0=i*2; idx.push(b0,b0+1,b0+2,b0+1,b0+3,b0+2); }
+        }
+        var g=new THREE.BufferGeometry();
+        g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+        g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+        g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+        g.setIndex(idx); g.computeVertexNormals();
+        var m=new THREE.Mesh(g,mat); m.name=name; m.receiveShadow=true; G.add(m); return m;
+      }
+      var wallC129=document.createElement('canvas'); wallC129.width=256; wallC129.height=128;
+      var wg129=wallC129.getContext('2d');
+      wg129.fillStyle='#8f959a'; wg129.fillRect(0,0,256,128);
+      for(var wp129=0;wp129<4;wp129++){
+        wg129.fillStyle='rgba(60,64,68,0.55)'; wg129.fillRect(wp129*64,0,3,128);
+        wg129.fillStyle='rgba(255,255,255,0.10)'; wg129.fillRect(wp129*64+3,0,26,128);
+      }
+      wg129.fillStyle='#1d4e89'; wg129.fillRect(0,104,256,24); /* 下部の青帯 */
+      wg129.fillStyle='rgba(40,42,46,0.35)'; wg129.fillRect(0,0,256,10);
+      var wallTex129=new THREE.CanvasTexture(wallC129);
+      wallTex129.wrapS=wallTex129.wrapT=THREE.RepeatWrapping;
+      if(THREE.SRGBColorSpace) wallTex129.colorSpace=THREE.SRGBColorSpace;
+      var tunWallM129=new THREE.MeshStandardMaterial({map:wallTex129,roughness:0.95,side:THREE.DoubleSide});
+      var tunRoofM129=new THREE.MeshStandardMaterial({color:0x565a5e,roughness:0.95,side:THREE.DoubleSide});
+      var tunLightM129=new THREE.MeshBasicMaterial({color:0xfff0c4,side:THREE.DoubleSide});
+      var TF0=0.470, TF1=0.520, wallH129=7.4;
+      [-1,1].forEach(function(sd){
+        strip129(TF0,TF1,60,function(fr){
+          var idx=Math.floor(fr*SAMPLES)%SAMPLES;
+          var off=halfAtIdx(idx)+3.2;
+          var A=lmAt(fr,sd,off);
+          return [[A.x,A.y-0.6,A.z],[A.x,A.y+wallH129,A.z]];
+        },tunWallM129,'tunnelWall129');
+      });
+      strip129(TF0,TF1,60,function(fr){
+        var idx=Math.floor(fr*SAMPLES)%SAMPLES;
+        var off=halfAtIdx(idx)+3.2;
+        var L=lmAt(fr,-1,off), R=lmAt(fr,1,off);
+        return [[L.x,L.y+wallH129,L.z],[R.x,R.y+wallH129,R.z]];
+      },tunRoofM129,'tunnelRoof129');
+      [-0.42,0.42].forEach(function(lf){
+        strip129(TF0,TF1,60,function(fr){
+          var idx=Math.floor(fr*SAMPLES)%SAMPLES;
+          var off=halfAtIdx(idx)*lf*2;
+          var A=lmAt(fr,1,off), B=lmAt(fr,1,off+0.55);
+          return [[A.x,A.y+wallH129-0.35,A.z],[B.x,B.y+wallH129-0.35,B.z]];
+        },tunLightM129,'tunnelLight129');
+      });
+      /* フェアモント・ホテル：トンネルの上に一体で載る大きな建物（曲線に沿って分割） */
+      var fairM129=new THREE.MeshStandardMaterial({map:facade122,color:0xf0e2c8,roughness:0.9});
+      var fairRoofM129=new THREE.MeshStandardMaterial({color:0x9a7a5e,roughness:0.9});
+      for(var fs129=0;fs129<10;fs129++){
+        var ff129=0.462+(0.532-0.462)*(fs129+0.5)/10;
+        var fA129=lmAt(ff129,1,13); /* [v132] 貫通防止：中心を外側へ */
+        var fh129=17+((fs129*7)%3)*3;
+        var fb129=new THREE.Mesh(new THREE.BoxGeometry(24,fh129,20),fairM129); /* [v132] 幅34→20 */
+        fb129.name='fairmont129';
+        fb129.position.set(fA129.x,fA129.y+wallH129+fh129/2-0.5,fA129.z);
+        fb129.rotation.y=fA129.h; fb129.castShadow=false; fb129.receiveShadow=true; G.add(fb129); /* [v132] トンネル内の車を影で真っ黒にしない */
+        var fr129=new THREE.Mesh(new THREE.BoxGeometry(24.8,0.8,20.8),fairRoofM129); /* [v132] */
+        fr129.position.set(fA129.x,fA129.y+wallH129+fh129-0.1,fA129.z);
+        fr129.rotation.y=fA129.h; G.add(fr129);
+      }
+      /* 入口・出口ポータル：開口部の上だけに梁（路面を塞ぐ板は置かない） */
+      [TF0,TF1].forEach(function(fp){
+        var idxp=Math.floor(fp*SAMPLES)%SAMPLES;
+        var Ap=lmAt(fp,0,0), halfp=halfAtIdx(idxp);
+        var lintel=new THREE.Mesh(new THREE.BoxGeometry(2.4,3.2,halfp*2+10),fairM129);
+        lintel.name='tunnelPortal129';
+        lintel.position.set(Ap.x,Ap.y+wallH129+1.4,Ap.z); lintel.rotation.y=Ap.h;
+        lintel.castShadow=false; G.add(lintel); /* [v132] */
+        [-1,1].forEach(function(sd){
+          var Pp=lmAt(fp,sd,halfp+4.6);
+          var pillar=new THREE.Mesh(new THREE.BoxGeometry(2.4,wallH129+3,3.2),fairM129);
+          pillar.name='tunnelPortal129';
+          pillar.position.set(Pp.x,Ap.y+(wallH129+3)/2-0.6,Pp.z); pillar.rotation.y=Ap.h;
+          pillar.castShadow=false; G.add(pillar); /* [v132] */
+        });
+      });
+    }
+    /* [v130] 調査（2026-12-13、区間別左右景観）に基づく象徴建物の高品質化。
+       左右はOSM実測の既存配置（side=-1が港側）を正とし、調査表の左右表記とは
+       進行方向の取り方で食い違う箇所があるため、実測配置を優先する */
+    {
+      function bld130(fr,sd,off,len,h,wid,color,name,roofColor){
+        var A=lmAt(fr,sd,off);
+        var gy=groundHeightAt(A.x,A.z);
+        if(Math.abs(A.y-gy)>6) gy=A.y-1.5;
+        if(intrudes125(A.x,A.z,A.h,len,wid,gy+h,gy-40)) return null; /* [v132] 別区間の路面への食い込み・貫通を防ぐ */
+        var m=new THREE.Mesh(new THREE.BoxGeometry(len,h+40,wid),
+          new THREE.MeshStandardMaterial({map:facade122,color:color,roughness:0.88}));
+        m.name=name; m.position.set(A.x,gy+h/2-20,A.z); m.rotation.y=A.h; /* [v132] スカート延長で浮き防止 */
+        m.castShadow=true; m.receiveShadow=true; G.add(m);
+        if(roofColor){
+          /* マンサード風の暗い屋根（台形） */
+          var rg=new THREE.CylinderGeometry(0.62,1.0,3.4,4,1);
+          rg.rotateY(Math.PI/4); rg.scale(len*0.72,1,wid*0.72);
+          var rm=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:roofColor,roughness:0.9}));
+          rm.name=name+'Roof'; rm.position.set(A.x,gy+h+1.6,A.z); rm.rotation.y=A.h;
+          rm.castShadow=true; G.add(rm);
+        }
+        return {A:A,gy:gy};
+      }
+      /* サント・デボート礼拝堂：小さなクリーム色の教会＋鐘楼（目立たせ過ぎない） */
+      /* [v134] 新システムへ統合: var chap=bld130(0.072,1,19,13,8,10,0xf3e6c8,'chapel130',0x8a6a4e); */
+      var tower130=new THREE.Mesh(new THREE.BoxGeometry(3.4,13,3.4),
+        new THREE.MeshStandardMaterial({map:facade122,color:0xf3e6c8,roughness:0.9}));
+      tower130.name='chapelTower130';
+      { var _ca134=lmAt(0.072,1,19); var _cg134=groundHeightAt(_ca134.x,_ca134.z); if(Math.abs(_ca134.y-_cg134)>6)_cg134=_ca134.y-1.5;
+      tower130.position.set(_ca134.x,_cg134+6.5,_ca134.z); tower130.rotation.y=_ca134.h; G.add(tower130); }
+      var spire130=new THREE.Mesh(new THREE.ConeGeometry(2.6,4.6,4),
+        new THREE.MeshStandardMaterial({color:0x5e6a72,roughness:0.85}));
+      { var _ca135=lmAt(0.072,1,19); var _cg135=groundHeightAt(_ca135.x,_ca135.z); if(Math.abs(_ca135.y-_cg135)>6)_cg135=_ca135.y-1.5;
+      spire130.position.set(_ca135.x,_cg135+15.2,_ca135.z); spire130.rotation.y=_ca135.h+Math.PI/4; G.add(spire130); }
+      /* カジノ広場：オテル・ド・パリ（白壁＋黒いマンサード屋根＋バルコニー） */
+      /* [v134] 新システムへ統合: bld130(0.318,1,30,58,19,24,0xfbf7ec,'hotelDeParis130',0x2e3238); */
+      /* カジノ本体の双塔ドーム＋時計塔 */
+      var cas130=lmAt(0.330,-1,30);
+      [-13,13].forEach(function(dx){
+        var dome130=new THREE.Mesh(new THREE.SphereGeometry(5.2,14,10,0,Math.PI*2,0,Math.PI/2),
+          new THREE.MeshStandardMaterial({color:0x3f7d74,roughness:0.55,metalness:0.25}));
+        dome130.name='casinoTwinDome130';
+        var off130=new THREE.Vector3(dx,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),cas130.h);
+        dome130.position.set(cas130.x+off130.x,cas130.y+15.5,cas130.z+off130.z);
+        dome130.castShadow=true; G.add(dome130);
+      });
+      var clock130=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,1.2,20),
+        new THREE.MeshStandardMaterial({color:0xf8f4e2,roughness:0.6}));
+      clock130.name='casinoClock130';
+      clock130.rotation.x=Math.PI/2; clock130.rotation.z=cas130.h;
+      clock130.position.set(cas130.x,cas130.y+13.5,cas130.z); G.add(clock130);
+      /* ヘアピン外側フェアモント：バルコニー群の大きな建物 */
+      /* [v134] 新システムへ統合: bld130(0.402,1,26,64,24,26,0xf0e2c8,'fairmontHairpin130',0x9a7a5e); */
+      /* タバックのカフェ（名前の由来）とラスカスのレストラン（低層） */
+      /* [v134] 新システムへ統合: bld130(0.625,1,18,20,7,12,0xe8d9b8,'tabacCafe130',0xa85f3e); */
+      /* [v134] 新システムへ統合: bld130(0.872,1,17,26,8,13,0xe6b8a2,'rascasseRest130',0x8a5a44); */
+      /* スタート直線：ピットビル前の街路樹 */
+      for(var pt130=0;pt130<9;pt130++){
+        var pA130=lmAt(0.965+pt130*0.008,-1,21);
+        var trunk130=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,4.6,7),
+          new THREE.MeshStandardMaterial({color:0x6a5138,roughness:0.95}));
+        trunk130.name='pitTree130';
+        trunk130.position.set(pA130.x,pA130.y+2.3,pA130.z); G.add(trunk130);
+        var crown130=new THREE.Mesh(new THREE.SphereGeometry(2.5,10,8),
+          new THREE.MeshStandardMaterial({color:0x3d6b34,roughness:0.95}));
+        crown130.scale.y=0.78;
+        crown130.position.set(pA130.x,pA130.y+5.9,pA130.z); crown130.castShadow=true; G.add(crown130);
+      }
+    }
+    /* [v133] バルコニー柵の3D化（試作v2）：象徴建物の正面に太めの柵スラブを段状に付ける */
+    {
+      var railM133=new THREE.MeshStandardMaterial({color:0x4a4d52,roughness:0.6,metalness:0.4,envMapIntensity:0});
+      var slabM133=new THREE.MeshStandardMaterial({color:0xd8cdb2,roughness:0.9,envMapIntensity:0});
+      [].forEach(function(cfg){ /* [v134] 新システムへ統合 */
+        var A=lmAt(cfg[0],cfg[1],cfg[2]);
+        var gy=groundHeightAt(A.x,A.z); if(Math.abs(A.y-gy)>6) gy=A.y-1.5;
+        var front=cfg[1]>0?-13.2:13.2;
+        for(var fl=0;fl<Math.floor(cfg[4]/3.4);fl++){
+          var y=gy+3.2+fl*3.4;
+          var slab=new THREE.Mesh(new THREE.BoxGeometry(cfg[3]*0.94,0.35,1.7),slabM133);
+          slab.name='balconySlab133';
+          var o1=new THREE.Vector3(0,0,front).applyAxisAngle(new THREE.Vector3(0,1,0),A.h);
+          slab.position.set(A.x+o1.x,y,A.z+o1.z); slab.rotation.y=A.h; G.add(slab);
+          var rail=new THREE.Mesh(new THREE.BoxGeometry(cfg[3]*0.94,1.05,0.22),railM133);
+          rail.name='balconyRail133';
+          var o2=new THREE.Vector3(0,0,front+(cfg[1]>0?-0.75:0.75)).applyAxisAngle(new THREE.Vector3(0,1,0),A.h);
+          rail.position.set(A.x+o2.x,y+0.7,A.z+o2.z); rail.rotation.y=A.h; G.add(rail);
+        }
+      });
+    }
+    /* [v134] モナコ景色の完全作り直し（本人の指示）。
+       目印は実物どおり、その間の建物はOSM実測の位置・高さ・色合いで、
+       質感は試作v2水準（3Dバルコニー、マンサード屋根、店舗帯、汚れ・陰影）。
+       建物は環境反射なし、影は軽く、浮き・食い込みは監査で0にする */
+    {
+      var balcTransforms134=[];
+      function building134(fr,sd,off,len,h,wid,ci,name){
+        if(fr>0.450&&fr<0.545) return; /* トンネル区間はフェアモント一体型 */
+        var nseg=Math.max(1,Math.ceil(len/26));
+        for(var sg=0;sg<nseg;sg++){
+          var A=lmAt(fr+((sg-(nseg-1)/2)*(len/nseg))/TRACK_LEN,sd,off);
+          var gy=groundHeightAt(A.x,A.z);
+          if(off<=45&&Math.abs(A.y-gy)>6) gy=A.y-1.5;
+          var segLen=len/nseg;
+          if(intrudes125(A.x,A.z,A.h,segLen,wid,gy+h,gy-40)) continue;
+          pushBox122(cityGeo122[ci%cityPal122.length],A.x,gy+h/2-20,A.z,A.h,segLen,h+40,wid,12);
+          /* 屋根：マンサード風の暗い台形、またはテラコッタの平屋根 */
+          if(ci%3===0){
+            pushBox122(roofGeo122[0],A.x,gy+h+1.1,A.z,A.h,segLen*0.86,2.2,wid*0.86,12);
+          } else {
+            pushBox122(roofGeo122[ci%roofPal122.length],A.x,gy+h+0.35,A.z,A.h,segLen+0.9,0.7,wid+0.9,12);
+          }
+          /* 正面バルコニー（床スラブ＋太め柵）を階ごとに記録 */
+          var floors=Math.max(1,Math.floor(h/3.4));
+          for(var fl=1;fl<floors;fl++){
+            balcTransforms134.push({x:A.x,y:gy+fl*3.4,z:A.z,h:A.h,sd:sd,wid:wid,len:segLen*0.92});
+          }
+        }
+      }
+      CITYBOX_MONACO.forEach(function(b,bi){ building134(b[0],b[1],b[2],b[3],b[5],b[4],bi,'city134'); });
+      /* 目印建物（実物どおりの位置・色） */
+      building134(0.072,1,19,13,8,10,2,'chapel134');
+      building134(0.318,1,30,58,19,24,0,'hotelDeParis134');
+      building134(0.330,-1,30,52,16,24,1,'casino134');
+      building134(0.402,1,26,64,24,26,3,'fairmontHairpin134');
+      building134(0.625,1,18,20,7,12,4,'tabacCafe134');
+      building134(0.872,1,17,26,8,13,5,'rascasseRest134');
+      building134(0.878,-1,22,34,11,16,6,'rascasse134');
+      /* バルコニーをインスタンシングで一括描画 */
+      if(balcTransforms134.length){
+        var slabGeo134=new THREE.BoxGeometry(1,0.35,1.7);
+        var railGeo134=new THREE.BoxGeometry(1,1.05,0.24);
+        var slabM134=new THREE.MeshStandardMaterial({color:0xd8cdb2,roughness:0.9,envMapIntensity:0});
+        var railM134=new THREE.MeshStandardMaterial({color:0x4a4d52,roughness:0.6,metalness:0.35,envMapIntensity:0});
+        var slabIM134=new THREE.InstancedMesh(slabGeo134,slabM134,balcTransforms134.length);
+        var railIM134=new THREE.InstancedMesh(railGeo134,railM134,balcTransforms134.length);
+        slabIM134.name='balconySlab134'; railIM134.name='balconyRail134';
+        var dum134=new THREE.Object3D();
+        balcTransforms134.forEach(function(bt,i){
+          var front=(bt.sd>0?-1:1)*(bt.wid/2+0.85);
+          var o=new THREE.Vector3(0,0,front).applyAxisAngle(new THREE.Vector3(0,1,0),bt.h);
+          dum134.position.set(bt.x+o.x,bt.y,bt.z+o.z);
+          dum134.rotation.set(0,bt.h,0); dum134.scale.set(bt.len,1,1); dum134.updateMatrix();
+          slabIM134.setMatrixAt(i,dum134.matrix);
+          var front2=(bt.sd>0?-1:1)*(bt.wid/2+1.6);
+          var o2=new THREE.Vector3(0,0,front2).applyAxisAngle(new THREE.Vector3(0,1,0),bt.h);
+          dum134.position.set(bt.x+o2.x,bt.y+0.7,bt.z+o2.z); dum134.updateMatrix();
+          railIM134.setMatrixAt(i,dum134.matrix);
+        });
+        G.add(slabIM134); G.add(railIM134);
+      }
+      cityGeo122.forEach(function(st,i){ mergedMesh122(st,cityMats122[i],'cityMesh134'); });
+      roofGeo122.forEach(function(st,i){ mergedMesh122(st,roofMats122[i],'roofMesh134'); });
+    }
+    /* [v135] モナコ全要素の作り直し（調べ直しに基づく）。
+       実物はグラベルもランオフも無く、三重Armco＋キャッチフェンスが路肩に密着。
+       逃げ場はサント・デボートとシケインのエスケープロードのみ。
+       路肩は舗装エプロン、港沿いは街路灯と旗で市街地らしくする */
+    {
+      var escMat135=new THREE.MeshStandardMaterial({color:0x555a60,roughness:0.95,envMapIntensity:0.6});
+      [[0.078,1,14,34,13],[0.552,1,13,30,12]].forEach(function(cfg){
+        var A=lmAt(cfg[0],cfg[1],cfg[2]);
+        var esc=new THREE.Mesh(new THREE.BoxGeometry(cfg[3],0.18,cfg[4]),escMat135);
+        esc.name='escapeRoad135'; esc.position.set(A.x,A.y+0.02,A.z); esc.rotation.y=A.h;
+        esc.receiveShadow=true; G.add(esc);
+      });
+      var lampMat135=new THREE.MeshStandardMaterial({color:0x3a3f45,roughness:0.6,metalness:0.4});
+      var lampHead135=new THREE.MeshStandardMaterial({color:0xfff2cc,emissive:0x554411,roughness:0.4});
+      for(var lf=0.55;lf<0.95;lf+=0.035){
+        var LA=lmAt(lf,-1,11.5);
+        var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,7,6),lampMat135);
+        pole.name='streetLamp135'; pole.position.set(LA.x,LA.y+3.5,LA.z); G.add(pole);
+        var head=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.18,0.4),lampHead135);
+        head.position.set(LA.x,LA.y+7.05,LA.z); head.rotation.y=LA.h; G.add(head);
+      }
+      var flagCols135=[0xc8102e,0xffffff,0x0055a4,0xf2c500,0x009444];
+      for(var ff=0;ff<10;ff++){
+        var FA=lmAt(0.312+ff*0.004,1,17);
+        var fpole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,8,5),lampMat135);
+        fpole.name='casinoFlag135'; fpole.position.set(FA.x,FA.y+4,FA.z); G.add(fpole);
+        var flag=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.05,0.04),
+          new THREE.MeshStandardMaterial({color:flagCols135[ff%5],roughness:0.9,side:THREE.DoubleSide}));
+        flag.position.set(FA.x,FA.y+7.3,FA.z); flag.rotation.y=FA.h; G.add(flag);
+      }
+    }
+    /* [v137] 植物とコースのモナコ感（本人の判定：建物はいいが植物とコースの感じでモナコ感がない）。
+       港沿い・カジノ広場のヤシ並木、斜面の傘松、生け垣と花壇、ブーゲンビリア、
+       市街地の路面標示・マンホール・バナー */
+    {
+      var trunkM137=new THREE.MeshStandardMaterial({color:0x7a5c40,roughness:1});
+      var leafM137=new THREE.MeshStandardMaterial({color:0x2e6b34,roughness:0.95});
+      var pineM137=new THREE.MeshStandardMaterial({color:0x27512c,roughness:0.95});
+      function palm137(fr,sd,off,sc){
+        var A=lmAt(fr,sd,off);
+        var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.16*sc,0.24*sc,7.5*sc,6),trunkM137);
+        tr.name='palm137'; tr.position.set(A.x,A.y+3.75*sc,A.z); tr.rotation.z=0.06; G.add(tr);
+        for(var lf=0;lf<9;lf++){
+          var leaf=new THREE.Mesh(new THREE.BoxGeometry(3.4*sc,0.06,0.55*sc),leafM137);
+          var ang=lf/9*Math.PI*2;
+          leaf.position.set(A.x+Math.cos(ang)*1.5*sc,A.y+7.7*sc,A.z+Math.sin(ang)*1.5*sc);
+          leaf.rotation.y=-ang; leaf.rotation.z=0.42; G.add(leaf);
+        }
+      }
+      for(var pf=0.545;pf<0.94;pf+=0.022) palm137(pf,-1,13.5,0.95+((pf*997)%0.3));
+      for(var pf2=0.300;pf2<0.355;pf2+=0.011) palm137(pf2,-1,15,1.05);
+      for(var pf3=0.955;pf3<1.045;pf3+=0.018) palm137(pf3%1,-1,14,1.0);
+      function pine137(fr,sd,off,sc){
+        var A=lmAt(fr,sd,off);
+        var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.18*sc,0.3*sc,6*sc,6),trunkM137);
+        tr.name='pine137'; tr.position.set(A.x,A.y+3*sc,A.z); tr.rotation.z=0.12; G.add(tr);
+        var crown=new THREE.Mesh(new THREE.SphereGeometry(3.6*sc,10,7),pineM137);
+        crown.scale.y=0.32; crown.position.set(A.x+0.7*sc,A.y+6.6*sc,A.z); G.add(crown);
+      }
+      for(var nf=0.06;nf<0.30;nf+=0.03) pine137(nf,1,20+((nf*613)%14),1.0+((nf*389)%0.4));
+      for(var nf2=0.36;nf2<0.45;nf2+=0.025) pine137(nf2,1,19,0.95);
+      var hedgeM137=new THREE.MeshStandardMaterial({color:0x2c5a2e,roughness:1});
+      var flowerM137=new THREE.MeshStandardMaterial({color:0xd94f70,roughness:0.9});
+      var bougM137=new THREE.MeshStandardMaterial({color:0xc23a7d,roughness:0.95});
+      for(var hf=0.305;hf<0.355;hf+=0.008){
+        var HA=lmAt(hf,1,13.5);
+        var hedge=new THREE.Mesh(new THREE.BoxGeometry(7,1.0,1.4),hedgeM137);
+        hedge.name='hedge137'; hedge.position.set(HA.x,HA.y+0.5,HA.z); hedge.rotation.y=HA.h; G.add(hedge);
+        var flw=new THREE.Mesh(new THREE.BoxGeometry(7,0.35,1.5),flowerM137);
+        flw.position.set(HA.x,HA.y+1.1,HA.z); flw.rotation.y=HA.h; G.add(flw);
+      }
+      for(var bf=0.10;bf<0.42;bf+=0.045){
+        var BA=lmAt(bf,1,12.5);
+        var boug=new THREE.Mesh(new THREE.SphereGeometry(1.5,8,6),bougM137);
+        boug.name='bougainvillea137'; boug.scale.y=0.7;
+        boug.position.set(BA.x,BA.y+1.6,BA.z); G.add(boug);
+      }
+      var markM137=new THREE.MeshStandardMaterial({color:0xe8e8e2,roughness:0.9});
+      [0.045,0.30,0.60,0.90].forEach(function(mf){
+        for(var st=0;st<6;st++){
+          var MA=lmAt(mf,1,0);
+          var stripe=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.03,3.2),markM137);
+          stripe.name='crosswalk137';
+          var idx137=Math.floor(mf*SAMPLES)%SAMPLES, n137=normalAt(idx137);
+          stripe.position.set(MA.x+n137.x*(st-2.5)*1.15,MA.y+0.045,MA.z+n137.z*(st-2.5)*1.15);
+          stripe.rotation.y=MA.h; G.add(stripe);
+        }
+      });
+      var manM137=new THREE.MeshStandardMaterial({color:0x3c4046,roughness:0.7,metalness:0.4});
+      for(var mf2=0.02;mf2<0.98;mf2+=0.037){
+        var MMA=lmAt(mf2,(mf2*100%2<1)?-1:1,2.2);
+        var man=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.035,14),manM137);
+        man.name='manhole137'; man.position.set(MMA.x,MMA.y+0.04,MMA.z); G.add(man);
+      }
+      var bannerCols137=[0xc8102e,0x003a70,0xf2c500,0xffffff];
+      for(var bn=0;bn<16;bn++){
+        var BNA=lmAt(0.56+bn*0.02,1,8.2);
+        var banner=new THREE.Mesh(new THREE.BoxGeometry(6,1.05,0.06),
+          new THREE.MeshStandardMaterial({color:bannerCols137[bn%4],roughness:0.85}));
+        banner.name='banner137'; banner.position.set(BNA.x,BNA.y+1.55,BNA.z); banner.rotation.y=BNA.h; G.add(banner);
+      }
+    }
+    /* [v123] プール複合施設（水色のプール＋白い建物）とKスタンド、ヤシ並木、ラスカスの建物 */
+    {
+      var poolA=lmAt(0.705,-1,30);
+      var poolBld=new THREE.Mesh(new THREE.BoxGeometry(70,9,20),
+        new THREE.MeshStandardMaterial({map:facade122,color:0xf6f1e4,roughness:0.85}));
+      poolBld.name='poolBld123'; poolBld.position.set(poolA.x,poolA.y+3.2,poolA.z); poolBld.rotation.y=poolA.h;
+      poolBld.castShadow=true; G.add(poolBld);
+      var poolSkirt=new THREE.Mesh(new THREE.BoxGeometry(70,16,20),poolBld.material); /* [v124] */
+      poolSkirt.position.set(poolA.x,poolA.y-9,poolA.z); poolSkirt.rotation.y=poolA.h; G.add(poolSkirt);
+      var poolW=lmAt(0.705,-1,17);
+      var pool=new THREE.Mesh(new THREE.BoxGeometry(46,0.5,9),
+        new THREE.MeshStandardMaterial({color:0x35b6d9,roughness:0.25,metalness:0.05}));
+      pool.name='pool123'; pool.position.set(poolW.x,poolW.y+0.4,poolW.z); pool.rotation.y=poolW.h; G.add(pool);
+      var kA=lmAt(0.645,-1,30);
+      var kG=new THREE.Group(); kG.name='kStand123';
+      kG.position.set(kA.x,groundHeightAt(kA.x,kA.z)-0.3,kA.z); kG.rotation.y=kA.h; G.add(kG);
+      var kConc=new THREE.MeshStandardMaterial({color:0xb9bdc2,roughness:0.9});
+      for(var kt=0;kt<4;kt++){
+        var kTier=new THREE.Mesh(new THREE.BoxGeometry(80,3.0,6.5),kConc);
+        kTier.position.set(0,1.5+kt*2.8,-9.75+kt*6.5); kTier.castShadow=true; kG.add(kTier);
+      }
+      var kRoof=new THREE.Mesh(new THREE.BoxGeometry(84,0.7,30),
+        new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:0.6}));
+      kRoof.position.set(0,16.5,2); kG.add(kRoof);
+      fitGroup(kG,0.645,-1);
+      var rasA=lmAt(0.878,1,20);
+      var ras=new THREE.Mesh(new THREE.BoxGeometry(34,11,16),
+        new THREE.MeshStandardMaterial({map:facade122,color:0xe6b8a2,roughness:0.9}));
+      ras.name='rascasse123'; ras.position.set(rasA.x,rasA.y+4.6,rasA.z); ras.rotation.y=rasA.h;
+      ras.castShadow=true; G.add(ras);
+      var rasSkirt=new THREE.Mesh(new THREE.BoxGeometry(34,18,16),ras.material); /* [v124] */
+      rasSkirt.position.set(rasA.x,rasA.y-10,rasA.z); rasSkirt.rotation.y=rasA.h; G.add(rasSkirt);
+      /* ヤシ並木：港沿いとカジノ周辺（インスタンシングで軽く） */
+      /* [v128] 木のリアル化：ヤシは曲がった幹＋放射状の葉、傘松は幹＋平たい樹冠の重なりで作る */
+      function mergeGeos128(list){
+        var pos=[],nor=[],uv=[],idx=[],base=0;
+        list.forEach(function(geo){
+          var p=geo.attributes.position,n=geo.attributes.normal,u=geo.attributes.uv;
+          for(var vi=0;vi<p.count;vi++){
+            pos.push(p.getX(vi),p.getY(vi),p.getZ(vi));
+            nor.push(n?n.getX(vi):0,n?n.getY(vi):1,n?n.getZ(vi):0);
+            uv.push(u?u.getX(vi):0,u?u.getY(vi):0);
+          }
+          if(geo.index){ for(var ii=0;ii<geo.index.count;ii++) idx.push(base+geo.index.getX(ii)); }
+          else { for(var ii2=0;ii2<p.count;ii2++) idx.push(base+ii2); }
+          base+=p.count;
+        });
+        var g=new THREE.BufferGeometry();
+        g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+        g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+        g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+        g.setIndex(idx);
+        return g;
+      }
+      palmGeo128=function(){
+        var parts=[];
+        for(var seg=0;seg<5;seg++){
+          var tg=new THREE.CylinderGeometry(0.15-seg*0.012,0.19-seg*0.012,1.7,7);
+          tg.translate(seg*seg*0.045,0.85+seg*1.55,0);
+          parts.push(tg);
+        }
+        var topX=16*0.045, topY=0.85+4*1.55+0.8;
+        for(var f=0;f<11;f++){
+          var ang=f/11*Math.PI*2;
+          for(var s2=0;s2<3;s2++){
+            var fg=new THREE.PlaneGeometry(1.5-s2*0.25,0.34);
+            fg.translate(0.75,0,0);
+            fg.rotateZ(-0.25-s2*0.38);
+            fg.rotateY(-ang);
+            fg.translate(topX+Math.cos(ang)*s2*1.05,topY+0.55-s2*0.52,Math.sin(ang)*s2*1.05);
+            parts.push(fg);
+          }
+        }
+        var nut=new THREE.SphereGeometry(0.34,8,6); nut.translate(topX,topY-0.15,0); parts.push(nut);
+        return mergeGeos128(parts);
+      }
+      pineGeo128=function(){
+        var parts=[];
+        var tg=new THREE.CylinderGeometry(0.16,0.30,5.2,7); tg.translate(0,2.6,0); parts.push(tg);
+        for(var br=0;br<3;br++){
+          var bg=new THREE.CylinderGeometry(0.07,0.12,2.4,6);
+          bg.translate(0,1.2,0); bg.rotateZ(0.65); bg.rotateY(br*2.1); bg.translate(0,4.4,0);
+          parts.push(bg);
+        }
+        var blobs=[[0,6.6,0,3.4,1.15,3.4],[1.7,6.1,0.6,2.3,0.9,2.3],[-1.6,6.2,-0.7,2.4,0.95,2.4],
+                   [0.4,7.3,-1.2,2.2,0.85,2.2],[-0.5,7.2,1.3,2.1,0.8,2.1]];
+        blobs.forEach(function(bl){
+          var sg=new THREE.SphereGeometry(1,10,7);
+          sg.scale(bl[3],bl[4],bl[5]); sg.translate(bl[0],bl[1],bl[2]);
+          parts.push(sg);
+        });
+        return mergeGeos128(parts);
+      }
+      var palmTrunkG=palmGeo128();
+      var palmLeafG=new THREE.ConeGeometry(0.01,0.01,3); /* 葉は幹ジオメトリに統合済み */
+      var palmTrunkM=new THREE.MeshStandardMaterial({color:0x8a6f52,roughness:1});
+      var palmLeafM=new THREE.MeshStandardMaterial({color:0x3d7a44,roughness:1});
+      var palmSpots=[];
+      for(var pf=0.58;pf<0.92;pf+=0.016) palmSpots.push([pf,-1,15+((pf*1000)%7)]);
+      for(var pf2=0.02;pf2<0.10;pf2+=0.02) palmSpots.push([pf2,1,16]);
+      var palmT=new THREE.InstancedMesh(palmTrunkG,palmTrunkM,palmSpots.length);
+      var palmL=new THREE.InstancedMesh(palmLeafG,palmLeafM,palmSpots.length);
+      palmT.name='palm123'; palmL.name='palm123';
+      var dum123=new THREE.Object3D();
+      palmSpots.forEach(function(sp,pi){
+        var PA=lmAt(sp[0],sp[1],sp[2]);
+        var gy=groundHeightAt(PA.x,PA.z);
+        dum123.position.set(PA.x,gy-0.2,PA.z); dum123.rotation.set(0,pi*1.7,0);
+        dum123.scale.setScalar(0.9+(pi%5)*0.09); dum123.updateMatrix();
+        palmT.setMatrixAt(pi,dum123.matrix);
+        dum123.position.y=gy-10; dum123.updateMatrix(); /* 葉メッシュは統合済みのため地中へ */
+        palmL.setMatrixAt(pi,dum123.matrix);
+      });
+      G.add(palmT); G.add(palmL);
+    }
+    /* [v125] ChatGPT生成のモナコ追加造形（カジノ広場の噴水・花壇・旗、ヘアピン崖状建物、
+       ボーリバージュ石垣、港のマスト・プランター、街路小物）を、実測と照らして修正して統合：
+       - ホテル棟は既存カジノ複合施設と重なるため除外、旗は手前へ
+       - ヘアピン建物は窓テクスチャ化＋路面食い込みガード＋スカート
+       - 石垣の斜面はコース側ではなく外側へ（符号修正）
+       - 港マストは水面高さ基準で沖へ、プランターはプールと重ならない位置へ
+       - 庇は浮かないよう小屋台形式に
+       - 最後にマテリアルごとに結合して描画回数を抑える */
+    {
+      var M125=new THREE.Group(); M125.name='Monaco_Additional_Landmarks'; G.add(M125);
+      var _matCache125={};
+      function mat125(c,r){ var k=c+':'+(r||0.85); if(!_matCache125[k]) _matCache125[k]=new THREE.MeshStandardMaterial({color:c,roughness:r||0.85}); return _matCache125[k]; }
+      var stone125=mat125(0xc9bba4), stoneDark125=mat125(0x827969), cream125=mat125(0xf0dfbd),
+          white125=mat125(0xf5eee0), roof125=mat125(0x77716a), green125=mat125(0x547b4b),
+          greenDark125=mat125(0x315d3a), flower125=mat125(0xd65c72), gold125=mat125(0xc6a45d),
+          red125=mat125(0xb83e36), trunk125=mat125(0x66503a);
+      var water125=new THREE.MeshStandardMaterial({color:0x75b9c5,roughness:0.2,metalness:0.25});
+      var boxGeo125=new THREE.BoxGeometry(1,1,1), sphereGeo125=new THREE.SphereGeometry(1,8,6);
+      function addBox125(parent,x,y,z,sx,sy,sz,material){
+        var o=new THREE.Mesh(boxGeo125,material);
+        o.position.set(x,y,z); o.scale.set(sx,sy,sz); parent.add(o); return o;
+      }
+      function addCyl125(parent,x,y,z,rt,rb,h,material){
+        var o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,10),material);
+        o.position.set(x,y,z); parent.add(o); return o;
+      }
+      function place125(frac,side,off){
+        var p=lmAt(frac,side,off);
+        var g=new THREE.Group();
+        g.position.set(p.x,p.y,p.z); g.rotation.y=p.h; M125.add(g);
+        return g;
+      }
+      /* 1. カジノ広場：噴水・花壇・旗 */
+      {
+        var g=place125(0.328,-1,22);
+        addCyl125(g,0,-2.5,0,5.2,5.2,6,stone125); /* スカート */
+        addCyl125(g,0,0.5,0,4.5,4.5,1,stone125);
+        addCyl125(g,0,1.15,0,4.1,4.1,0.35,white125);
+        addCyl125(g,0,1.34,0,3.75,3.75,0.08,water125);
+        addCyl125(g,0,2.1,0,0.65,0.85,1.5,gold125);
+        addCyl125(g,0,2.95,0,1.1,0.7,0.3,white125);
+        var jet125=new THREE.Mesh(new THREE.ConeGeometry(0.16,1.4,7),water125);
+        jet125.position.set(0,3.7,0); g.add(jet125);
+        for(var i125=0;i125<4;i125++){
+          var a125=i125*Math.PI/2+Math.PI/4;
+          var x125=Math.cos(a125)*8, z125=Math.sin(a125)*8;
+          addBox125(g,x125,-1.2,z125,4.5,3.6,3.2,stone125);
+          addBox125(g,x125,0.63,z125,3.9,0.08,2.7,green125);
+          for(var j125=0;j125<3;j125++){
+            var f125=new THREE.Mesh(sphereGeo125,j125%2?flower125:mat125(0xe5b35e));
+            f125.scale.set(0.55,0.35,0.55);
+            f125.position.set(x125-1+j125,0.95,z125); g.add(f125);
+          }
+        }
+        for(var fi125=0;fi125<3;fi125++){
+          var fg125=place125(0.320+fi125*0.008,-1,25);
+          addCyl125(fg125,0,2.5,0,0.07,0.07,13,gold125);
+          addBox125(fg125,1.1,8.5,0,2.2,1.4,0.08,fi125%2?white125:red125);
+        }
+      }
+      /* 2. ヘアピン内側の崖状建物群（窓テクスチャ＋食い込みガード＋スカート） */
+      {
+        var hairCols125=[0xe6c6a5,0xd8b99e,0xf0d9b8,0xc9b49b,0xe8d2bb];
+        for(var hi125=0;hi125<9;hi125++){
+          var hfrac125=0.392+hi125*0.002, hoff125=24+(hi125%3)*2;
+          var hp125=lmAt(hfrac125,-1,hoff125);
+          var hw125=9+(hi125%3)*2, hh125=16+(hi125%4)*4, hd125=8;
+          if(intrudes125(hp125.x,hp125.z,hp125.h,hw125,hd125,hp125.y+hh125,hp125.y-24)) continue;
+          var hg125=place125(hfrac125,-1,hoff125);
+          var hmat125=new THREE.MeshStandardMaterial({map:facade122,color:hairCols125[hi125%5],roughness:0.9});
+          addBox125(hg125,0,hh125/2-12,0,hw125,hh125+24,hd125,hmat125);
+          addBox125(hg125,0,hh125+0.3,0,hw125+0.5,0.6,hd125+0.5,roof125);
+          addBox125(hg125,0,5,hd125/2+0.45,hw125*0.75,0.18,0.9,white125);
+        }
+      }
+      /* 3. ボーリバージュ左側の石垣と斜面の木々 */
+      {
+        for(var wi125=0;wi125<12;wi125++){
+          var wfrac125=0.155+wi125*0.008;
+          var wg125=place125(wfrac125,-1,13);
+          addBox125(wg125,0,-2.5,0,13,10,2.2,stoneDark125);
+          addBox125(wg125,0,2.6,0,13.5,0.5,2.6,stone125);
+          addBox125(wg125,0,3.4,3.2,13,1.6,2.4,greenDark125); /* [v126] 石垣の上の生け垣（巨大な緑壁は撤去） */
+          for(var tj125=0;tj125<2;tj125++){
+            var tg125=place125(wfrac125+tj125*0.002,-1,23+tj125*4);
+            addCyl125(tg125,0,0,0,0.35,0.5,12,trunk125);
+            var crown125=new THREE.Mesh(pineGeo128(),greenDark125); /* [v128] 傘松 */
+            crown125.position.set(0,-3.4,0); tg125.add(crown125);
+          }
+        }
+      }
+      /* 4. 港沿い：マストの林・プランター・街路樹 */
+      {
+        for(var mi125=0;mi125<12;mi125++){
+          var mg125=place125(0.68+mi125*0.006,-1,72+(mi125%3)*14);
+          mg125.position.y=0.25; /* 水面基準 */
+          addCyl125(mg125,0,9,0,0.1,0.16,18,mat125(0x725d43));
+          var cross125=addCyl125(mg125,0,12,0,0.07,0.07,6,white125);
+          cross125.rotation.z=Math.PI/2;
+          addBox125(mg125,0,0.8,0,11,1.8,3.2,white125); /* 船体 */
+        }
+        for(var pi125=0;pi125<8;pi125++){
+          var pg125=place125(0.69+pi125*0.009,-1,12.5);
+          addBox125(pg125,0,-0.9,0,3,4.2,2,stone125);
+          addBox125(pg125,0,1.25,0,2.7,0.15,1.7,green125);
+          var shrub125=new THREE.Mesh(sphereGeo125,green125);
+          shrub125.scale.set(1.2,1.3,1.2); shrub125.position.y=2.1; pg125.add(shrub125);
+        }
+        for(var si125=0;si125<6;si125++){
+          var sg125=place125(0.72+si125*0.012,1,16);
+          addCyl125(sg125,0,1,0,0.3,0.4,14,mat125(0x876747));
+          var sc125=new THREE.Mesh(palmGeo128(),greenDark125); /* [v128] ヤシ */
+          sc125.position.y=-3.2; sg125.add(sc125);
+        }
+      }
+      /* 5. 街路の小屋台（庇付き、浮かない形式） */
+      {
+        var kioskFrac125=[0.075,0.12,0.27,0.35,0.375,0.54,0.60,0.80,0.87,0.91];
+        for(var ki125=0;ki125<kioskFrac125.length;ki125++){
+          [-1,1].forEach(function(side125){
+            if(kioskFrac125[ki125]>0.14&&kioskFrac125[ki125]<0.26&&side125<0) return; /* ボーリバージュ左は本物も空き */
+            var kg125=place125(kioskFrac125[ki125],side125,15);
+            addBox125(kg125,0,0.4,0,7,6.8,3.4,cream125); /* 本体（スカート込み） */
+            addBox125(kg125,0,4.1,-1.2,8,0.35,3.4,ki125%2?red125:cream125); /* 庇 */
+            addBox125(kg125,0,3.9,0,7.4,0.4,3.8,roof125);
+          });
+        }
+      }
+      /* マテリアルごとに結合（描画回数を抑える） */
+      M125.updateMatrixWorld(true);
+      var byMat125=new Map();
+      M125.traverse(function(o){
+        if(!o.isMesh) return;
+        var geo=o.geometry.clone().applyMatrix4(o.matrixWorld);
+        var key=o.material.uuid;
+        if(!byMat125.has(key)) byMat125.set(key,{mat:o.material,geos:[]});
+        byMat125.get(key).geos.push(geo);
+      });
+      while(M125.children.length) M125.remove(M125.children[0]);
+      byMat125.forEach(function(entry){
+        var pos=[],nor=[],uv=[],idx=[],base=0;
+        entry.geos.forEach(function(geo){
+          var p=geo.attributes.position, n=geo.attributes.normal, u=geo.attributes.uv;
+          for(var vi=0;vi<p.count;vi++){
+            pos.push(p.getX(vi),p.getY(vi),p.getZ(vi));
+            nor.push(n?n.getX(vi):0,n?n.getY(vi):1,n?n.getZ(vi):0);
+            uv.push(u?u.getX(vi):0,u?u.getY(vi):0);
+          }
+          if(geo.index){ for(var ii=0;ii<geo.index.count;ii++) idx.push(base+geo.index.getX(ii)); }
+          else { for(var ii2=0;ii2<p.count;ii2++) idx.push(base+ii2); }
+          base+=p.count;
+        });
+        /* [v126] 路面食い込み三角形の除去：頂点が中心線から半幅+3m以内で路面高さ付近にある三角形は捨てる。
+           折り返し区間（ラスカス等）で小屋台が別レッグの上に乗っていた問題への対処 */
+        var keepIdx=[], _grid126=_smpGrid125;
+        function vertIntrudes126(vx,vy,vz){
+          var gx=Math.floor(vx/25), gz=Math.floor(vz/25);
+          for(var ax=gx-1;ax<=gx+1;ax++) for(var az=gz-1;az<=gz+1;az++){
+            var arr=_grid126.get(ax+':'+az); if(!arr) continue;
+            for(var j=0;j<arr.length;j++){
+              var p=pts[arr[j]];
+              if(vy<p.y-2||vy>p.y+14) continue;
+              var dx=p.x-vx, dz=p.z-vz, lim=halfAtIdx(arr[j])+3;
+              if(dx*dx+dz*dz<lim*lim) return true;
+            }
+          }
+          return false;
+        }
+        for(var ti126=0;ti126<idx.length;ti126+=3){
+          var bad126=false;
+          for(var k126=0;k126<3;k126++){
+            var vi126=idx[ti126+k126];
+            if(vertIntrudes126(pos[vi126*3],pos[vi126*3+1],pos[vi126*3+2])){ bad126=true; break; }
+          }
+          if(!bad126) keepIdx.push(idx[ti126],idx[ti126+1],idx[ti126+2]);
+        }
+        idx=keepIdx;
+        var merged=new THREE.BufferGeometry();
+        merged.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+        merged.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+        merged.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+        merged.setIndex(idx);
+        var mm=new THREE.Mesh(merged,entry.mat);
+        mm.name='monacoExtra125'; mm.visible=false; /* [v134] 旧追加造形は停止 */
+        G.add(mm);
+      });
+    }
   }
   if(theme==='spa'){
     /* [v63] スパの背景：OSMの建物形状から実測配置（出典 f1-spa-ref/spa_features.json）。
@@ -7487,22 +8411,22 @@ function buildPitLane(){
   /* [v49] ウォールはボックス列から「路面に沿うストリップ」に変更（坂でも浮き・沈みしない）。範囲は従来どおり ±0.016 で両端に隙間 */
   (function(){
     var sg=40, pos=[], idxA=[];
-    for(var i=0;i<=sg;i++){ var fr=-0.016+0.032*(i/sg); var p=sampleAt(sIdx(fr)), n=normalAt(sIdx(fr)); var off=side*(hAt(fr)+2.0);
+    for(var i=0;i<=sg;i++){ var fr=-0.008+0.024*(i/sg); /* [v115] 壁の始まりを入口側で遅らせ、レーンへ入る余地を広げる */ var p=sampleAt(sIdx(fr)), n=normalAt(sIdx(fr)); var off=side*(hAt(fr)+2.0);
       pos.push(p.x+n.x*off,p.y+0.0,p.z+n.z*off, p.x+n.x*off,p.y+0.85,p.z+n.z*off);
       if(i<sg){ var a=i*2; idxA.push(a,a+2,a+1, a+1,a+2,a+3); } }
     var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idxA); geo.computeVertexNormals();
     var wall=new THREE.Mesh(geo,wallM); wall.castShadow=true; wall.receiveShadow=true; trackGroup.add(wall);
     /* 壁の上面キャップ */
     var pos2=[], idxB=[];
-    for(var i2=0;i2<=sg;i2++){ var fr2=-0.016+0.032*(i2/sg); var p2=sampleAt(sIdx(fr2)), n2=normalAt(sIdx(fr2));
+    for(var i2=0;i2<=sg;i2++){ var fr2=-0.008+0.024*(i2/sg); /* [v115] */ var p2=sampleAt(sIdx(fr2)), n2=normalAt(sIdx(fr2));
       pos2.push(p2.x+n2.x*(side*(hAt(fr2)+1.82)),p2.y+0.85,p2.z+n2.z*(side*(hAt(fr2)+1.82)), p2.x+n2.x*(side*(hAt(fr2)+2.18)),p2.y+0.85,p2.z+n2.z*(side*(hAt(fr2)+2.18)));
       if(i2<sg){ var a2=i2*2; idxB.push(a2,a2+1,a2+2, a2+1,a2+3,a2+2); } }
     var geo2=new THREE.BufferGeometry(); geo2.setAttribute('position',new THREE.Float32BufferAttribute(pos2,3)); geo2.setIndex(idxB); geo2.computeVertexNormals();
     trackGroup.add(new THREE.Mesh(geo2,wallM));
   })();
   var boxM=new THREE.MeshBasicMaterial({color:0xffe98a}); /* [v47] ボックス枠は発光色で遠くからでも見えるように */
-  for(var bk=-1;bk<=1;bk++){
-    var B=lmAt(bk*0.0021,side,Math.abs(pitWorkLat109(sIdx(bk*0.0021)))); /* [v109] タイヤ交換ボックスは右サイド（作業レーン）へ */
+  for(var bk=-1;bk<=2;bk++){ /* [v138] ボックスは12m間隔。埋まっていたら前側のボックスを使うので+24mまで枠を出す */
+    var B=lmAt(bk*12/TRACK_LEN,side,Math.abs(pitWorkLat109(sIdx(bk*12/TRACK_LEN)))); /* [v109] タイヤ交換ボックスは右サイド（作業レーン）へ */
     var bg=new THREE.Group(); bg.position.set(B.x,B.y+0.03,B.z); bg.rotation.y=B.h; trackGroup.add(bg); /* [v49] 高さ追従（ピット直線は緩勾配前提で pitch は付けない） */
     var f1=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.03,9.2),boxM); f1.position.set(1.8,0,0); bg.add(f1); /* [v109] 枠は1台分の幅に */
     var f2=f1.clone(); f2.position.x=-1.8; bg.add(f2);
@@ -8169,6 +9093,44 @@ function makeLowNose(geo){ /* [v49] コックピット視点専用：ノーズ�
   ng.computeVertexNormals();
   return ng;
 }
+/* [v123] 軽量化：頂点クラスタリングで車体ジオメトリを間引く（グループ構造は維持しウイング分離も効く）。
+   AI車がカメラから70mより遠いときだけ差し替えるので、見た目の質は落とさない */
+function decimateGeo123(geo,cell){
+  var pos=geo.attributes.position.array, uv=geo.attributes.uv?geo.attributes.uv.array:null;
+  var idx=geo.index?geo.index.array:null;
+  var groups=(geo.groups&&geo.groups.length)?geo.groups:[{start:0,count:idx?idx.length:pos.length/3,materialIndex:0}];
+  var outPos=[],outUv=[],outIdx=[],outGroups=[];
+  groups.forEach(function(gr){
+    var map=new Map(), remap=new Map();
+    function vid(vi){
+      if(remap.has(vi)) return remap.get(vi);
+      var x=pos[vi*3],y=pos[vi*3+1],z=pos[vi*3+2];
+      var key=Math.round(x/cell)+':'+Math.round(y/cell)+':'+Math.round(z/cell);
+      var id=map.get(key);
+      if(id===undefined){
+        id=outPos.length/3; map.set(key,id);
+        outPos.push(x,y,z);
+        if(uv) outUv.push(uv[vi*2],uv[vi*2+1]);
+      }
+      remap.set(vi,id);
+      return id;
+    }
+    var start=outIdx.length;
+    for(var i=gr.start;i<gr.start+gr.count;i+=3){
+      var a=idx?idx[i]:i, b=idx?idx[i+1]:i+1, c=idx?idx[i+2]:i+2;
+      var ia=vid(a), ib=vid(b), ic=vid(c);
+      if(ia!==ib&&ib!==ic&&ia!==ic) outIdx.push(ia,ib,ic);
+    }
+    outGroups.push({start:start,count:outIdx.length-start,materialIndex:gr.materialIndex||0});
+  });
+  var ng=new THREE.BufferGeometry();
+  ng.setAttribute('position',new THREE.Float32BufferAttribute(outPos,3));
+  if(uv) ng.setAttribute('uv',new THREE.Float32BufferAttribute(outUv,2));
+  ng.setIndex(outIdx);
+  outGroups.forEach(function(gr){ ng.addGroup(gr.start,gr.count,gr.materialIndex); });
+  ng.computeVertexNormals();
+  return ng;
+}
 function installModel(srcGeo,baseMat){
   if(!srcGeo||!baseMat) return false;
   var parts=prepareModelGeometries(srcGeo);
@@ -8176,6 +9138,8 @@ function installModel(srcGeo,baseMat){
   var _cls76=triClass76(parts.body); /* [v76] ウイング分離：ジオメトリをグループ分けし、破片ジオメトリを用意する */
   FW_GEO=extractTris(parts.body,_cls76.fw); RW_GEO=extractTris(parts.body,_cls76.rw);
   partitionBodyGeo(parts.body,_cls76); partitionBodyGeo(bodyLow,_cls76);
+  parts.bodyLod123=decimateGeo123(parts.body,0.055); /* [v123] AI遠方用 */
+  parts.driverLod123=decimateGeo123(parts.driver,0.06); /* [v123] */
   window.__modelParts=parts;
   racers.forEach(function(r,ri){
     var mat=baseMat;
@@ -8186,8 +9150,9 @@ function installModel(srcGeo,baseMat){
     while(bodyG.children.length) bodyG.remove(bodyG.children[0]);
     var bm=new THREE.Mesh(parts.body,[mat,mat,mat]); bm.castShadow=true; bodyG.add(bm); g.userData.bodyMat=mat; /* [v76] グループ別マテリアル（ウイングを消せるように） */
     g.userData.bodyMesh=bm; g.userData.bodyGeo=parts.body; g.userData.bodyLowGeo=bodyLow; /* [v49] */
-    var dm=new THREE.Mesh(parts.driver,mat); dm.castShadow=true; bodyG.add(dm); /* [v15] */
-    var zm=new THREE.Mesh(parts.zone,mat); zm.castShadow=true; bodyG.add(zm);   /* [v15] */
+    g.userData.bodyLodGeo123=parts.bodyLod123; g.userData.driverLodGeo123=parts.driverLod123; g.userData.lodFar123=false; /* [v123] */
+    var dm=new THREE.Mesh(parts.driver,mat); dm.castShadow=false; bodyG.add(dm); /* [v15][v123] 車体の中なので影は車体で足りる */
+    var zm=new THREE.Mesh(parts.zone,mat); zm.castShadow=false; bodyG.add(zm);   /* [v15][v123] */
     g.userData.driverMesh=dm; g.userData.zoneMesh=zm; /* [v28] 観戦1人称用に全車へ用意（他車分は非表示で待機） */
       var ck=buildCockpit(); bodyG.add(ck); g.userData.cockpit=ck; g.userData.swSpin=ck.userData.spin; g.userData.swArm=ck.userData.arm; g.userData.armKin=ck.userData.armKin; g.userData.wheelDisp=ck.userData.wdisp;
       if(!r.isPlayer) ck.visible=false;
@@ -8251,7 +9216,7 @@ function resetGrid(){
   /* [v40] タイヤとピット状態のリセット */
   player.tire=freshTire(startComp); player._pitStop=false; player._pitDone=false; player._pitT=0; nextComp=startComp; player._pitAuto=null; player._pitSdP=null; player._pitBlock=false; player._wasInPit=false; player._pitEntry92=false; player._pitSdPrev92=null; /* [v92] */ /* [v49] */
   var aiComps=['H','S','M','S'];
-  racers.forEach(function(r,i){ if(!r.isPlayer){ r.tire=freshTire(aiComps[i%4]); r._pitting=false; r._pitStop=false; r._pitDone=false; r._ers=100; } });
+  racers.forEach(function(r,i){ if(!r.isPlayer){ r.tire=freshTire(aiComps[i%4]); r._pitting=false; r._pitStop=false; r._pitDone=false; r._pitBoxOff138=null; /* [v138] */ r._ers=100; } });
 }
 
 /* ============================== [v94] グリッド選択 ==============================
@@ -8571,6 +9536,17 @@ function end(e){if(e.pointerId!==pid)return;pid=null;input.analog=null;kn.style.
 sp.addEventListener('pointerdown',function(e){e.preventDefault();pid=e.pointerId;sp.setPointerCapture(e.pointerId);set(e);initAudio();goFull();});
 sp.addEventListener('pointermove',function(e){if(e.pointerId===pid)set(e);});
 sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);})();
+/* [v117] 順位表のスクロール：スティックを押したままでも別の指でスクロールできるよう、
+   ネイティブスクロールに頼らずポインタで直接 scrollTop を動かす（他指の保持や0.3秒ごとの
+   再描画でネイティブスクロールが止まるため）。スクロール中は再描画も止める（tickStandings） */
+var _winScroll117={pid:null,y:0,until:0};
+function winScrollDown117(e){ if(e.pointerType==='mouse') return; _winScroll117.pid=e.pointerId; _winScroll117.y=e.clientY; }
+function winScrollMove117(e){ if(e.pointerId!==_winScroll117.pid) return; var wr=document.getElementById('winRows'); if(!wr) return; wr.scrollTop+=(_winScroll117.y-e.clientY); _winScroll117.y=e.clientY; _winScroll117.until=performance.now()+600; }
+function winScrollEnd117(e){ if(e.pointerId!==_winScroll117.pid) return; _winScroll117.pid=null; _winScroll117.until=performance.now()+600; }
+(function(){ var wr=document.getElementById('winRows'); if(!wr) return; wr.style.touchAction='none';
+  wr.addEventListener('pointerdown',function(e){ winScrollDown117(e); if(_winScroll117.pid!=null){ try{wr.setPointerCapture(e.pointerId);}catch(_e){} } });
+  wr.addEventListener('pointermove',winScrollMove117);
+  wr.addEventListener('pointerup',winScrollEnd117); wr.addEventListener('pointercancel',winScrollEnd117); })();
 /* [v55] 操作方法の種類：0=スティック（従来） 1=ハンドル（[v69] F1ステアリング型 [v70] 左右ドラッグ・±120°・離すとバネで戻る） 2=矢印ボタン（押している間だんだん切れる） */
 var steerMode=0; try{ steerMode=Math.max(0,Math.min(2,+localStorage.getItem('f1_steer')||0)); }catch(e){}
 var STEER_N=['スティック','ハンドル','矢印ボタン'];
@@ -8625,7 +9601,7 @@ buildSteerSegs(); applySteerMode();
 function goFull(){try{var d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){});}catch(e){}}).catch(function(){});}catch(e){}}
 ['contextmenu','selectstart','dragstart','gesturestart'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();});});
 ['touchstart','touchmove'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t.closest&&t.closest('#winPanel'))return; /* [v5] ウイニングランのボタンは click/pointer を殺さない（ここが無反応の原因だった） */ if(e.touches.length>1||(t.closest&&t.closest('#steerPad,.tbtn,canvas,#hud')))e.preventDefault();},{passive:false});});
-var LV_N=['ビギナー','ノーマル','ハード','エキスパート','チャンピオン','適応'],LV_M=[1,1.04,1.08,1.12,1.16,1],LV_CF=[0.93,0.97,1.0,1.03,1.06,1],LV_C=[1.9,1.6,1.35,1.15,1.0,1.15]; /* [v48] 6番目「適応」はプレイヤーに合わせてくるモード（倍率は updateAI 内で動的に決まる） */
+var LV_N=['ビギナー','ノーマル','ハード','エキスパート','チャンピオン','適応'],LV_M=[1,1.04,1.08,1.12,1.16,1],LV_CF=[0.80,0.82,0.85,0.865,0.885,0.86],LV_C=[1.9,1.6,1.35,1.15,1.0,1.15],LV_BRK=[14,17,20,24,28,22]; /* [v118] AIのブレーキ減速度（m/s^2）。大きいほど遅く・強くブレーキする */ /* [v48] 6番目「適応」はプレイヤーに合わせてくるモード（倍率は updateAI 内で動的に決まる） */
 var aiLevel=0,camMode=0;try{aiLevel=Math.max(0,Math.min(5,+localStorage.getItem('f1_lv')||0));camMode=Math.max(0,Math.min(2,+localStorage.getItem('f1_cam')||0));}catch(e){}
 var aiCount=4; try{ var _acv=localStorage.getItem('f1_aicount'); if(_acv!=null) aiCount=Math.max(0,Math.min(8,+_acv||0)); }catch(e){} /* [v48] AI台数 0〜8（既定4） */
 try{ renderGridPickSolo94(); }catch(e){} /* [v106] aiCount が確定したここで配置図を描き直す（初回タイトルでも枠が出るように） */
@@ -8806,10 +9782,12 @@ var msgEl=document.getElementById('msgCenter'), msgSub=document.getElementById('
   if(msgEl) msgEl.style.top=_mt107;
   if(msgSub) msgSub.style.top='calc('+_mt107+' + '+(_ph107?44:62)+'px)';
   var _ww107=document.getElementById('wrongWay'); if(_ww107) _ww107.style.top='calc('+_mt107+' + '+(_ph107?76:100)+'px)';
-  var _bd109=document.getElementById('scBadge104'); /* [v110] SCバッジはミニマップの下（左下）へ。順位表に被らない */
-  if(_bd109){ _bd109.style.top='auto'; _bd109.style.bottom='88px'; _bd109.style.left='10px'; _bd109.style.right='auto'; _bd109.style.transform='none'; _bd109.style.fontSize='11px'; _bd109.style.padding='4px 10px'; }
+  var _bd109=document.getElementById('scBadge104'); /* [v117] SCバッジはリアの真下へ（左下だとスティックと被るため本人が指定） */
+  if(_bd109){ _bd109.style.top='calc(env(safe-area-inset-top) + min(104px,9.7vw) + 10px)'; _bd109.style.bottom='auto'; _bd109.style.left='50%'; _bd109.style.right='auto'; _bd109.style.transform='translateX(-50%)'; _bd109.style.fontSize='11px'; _bd109.style.padding='4px 10px'; }
   var _nt110=document.getElementById('notify105'); /* [v110] 通知バナーは小さく・下へ（中央で視界を塞がない） */
-  if(_nt110){ _nt110.style.bottom='196px'; _nt110.style.fontSize='12px'; _nt110.style.padding='6px 14px'; }
+  if(_nt110){ _nt110.style.bottom='auto'; _nt110.style.top='calc(env(safe-area-inset-top) + min(104px,9.7vw) + 46px)'; _nt110.style.fontSize='12px'; /* [v117] 通知はSCバッジの下の段へ */ /* [v114] v112で上部へ移した通知に bottom が残ると、枠が上下に引き伸ばされて文字のない所まで囲われてしまう（v113で背景は消したが、伸び自体も直す） */ _nt110.style.padding='6px 14px'; }
+  var _yf117=document.getElementById('yfBadge114'); /* [v117] イエローフラッグのバッジは通知の下の段へ */
+  if(_yf117) _yf117.style.top='calc(env(safe-area-inset-top) + min(104px,9.7vw) + 82px)';
 }
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -8877,6 +9855,38 @@ var ENG_PEAK=18, ERS_PEAK=7.2, DRAG_K=0.010; /* [v46] */
 function shapeAt(pts,v){ if(v<=pts[0][0]) return pts[0][1]; for(var i=1;i<pts.length;i++){ if(v<=pts[i][0]){ var a=pts[i-1],b=pts[i]; return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]); } } return pts[pts.length-1][1]; }
 function engineThrust(vF){ return ENG_PEAK*shapeAt(ENG_SHAPE,Math.abs(vF)*3.6); } /* [v46] ドラッグを引く前のエンジン推力 */
 function ersThrust(vF){ return ERS_PEAK*shapeAt(ERS_SHAPE,Math.abs(vF)*3.6); } /* [v46] デプロイメントの追加推力 */ /* [v38] 実車級：通常の最高速 約320km/h */
+/* [v138] ピットで待たない：ボックスが埋まっていたら通過レーンで追い越し、前側の空きボックス（12m間隔）で交換する */
+function pitPosOff138(r){ var f=r.idx/SAMPLES; if(f>0.5)f-=1; return f*TRACK_LEN; } /* [v138] スタートライン基準の前後位置（m） */
+function pitLat138(r){ var c=sampleAt(r.idx), n=normalAt(r.idx); return (r.pos.x-c.x)*n.x+(r.pos.z-c.z)*n.z; }
+function pitBoxTaken138(self,off){ /* [v138] そのボックスが他車に使われている／予約されているか */
+  var sd=COURSES[courseIdx].pitSide;
+  for(var i=0;i<racers.length;i++){ var o=racers[i];
+    if(o===self||o._netOff||o._gone||o._dnf||o.finished) continue;
+    var oOff=pitPosOff138(o); if(oOff<-95||oOff>95) continue;
+    if(Math.abs(oOff-off)<8&&pitLat138(o)*sd>halfAtIdx(o.idx)+2.5) return true; /* 作業レーン側に実車がいる */
+    if(o._pitBoxOff138===off&&!o._pitDone&&oOff<off+8&&(o._pitStop||o._pitting||o._pitAuto==='in'||o._pitAuto==='wait')) return true; /* 先行車の予約 */
+  }
+  return false;
+}
+function pitPickBox138(self){ /* [v138] 空いている一番手前のボックスを選ぶ。既に選んだボックスが空いていれば変えない */
+  var cur=self._pitBoxOff138, myOff=pitPosOff138(self);
+  if(cur!=null&&!pitBoxTaken138(self,cur)) return cur;
+  var opts=[0,12,24,36];
+  for(var i=0;i<opts.length;i++){
+    if(cur!=null&&opts[i]<myOff+6) continue; /* 既に通り過ぎかけのボックスには止まれない */
+    if(!pitBoxTaken138(self,opts[i])){ self._pitBoxOff138=opts[i]; return opts[i]; }
+  }
+  self._pitBoxOff138=36; return 36;
+}
+function pitCarAhead115(){ /* [v115] ピットレーン前方（14m以内・横ずれ2.3m以内＝同じレーン）にいる車。自動運転の追従用 [v138] 隣のレーンの車では止まらない */
+  var best=null, bg=14;
+  for(var i=0;i<racers.length;i++){ var r=racers[i]; if(r===player||r._netOff||r._gone||r._dnf) continue;
+    var g=(r.progress-player.progress)%TRACK_LEN; if(g<0)g+=TRACK_LEN; if(g>=bg) continue;
+    var c=sampleAt(r.idx), n=normalAt(r.idx); var rl=(r.pos.x-c.x)*n.x+(r.pos.z-c.z)*n.z;
+    var pc=sampleAt(player.idx), pn=normalAt(player.idx); var pl=(player.pos.x-pc.x)*pn.x+(player.pos.z-pc.z)*pn.z;
+    if(Math.abs(rl-pl)>2.3) continue; bg=g; best=r; } /* [v138] 通過レーンから作業レーンの車を追い越せるよう、同じレーンの車だけ見る */
+  return best?{r:best,gap:bg}:null;
+}
 function updatePlayer(dt){
   if((player._rollT||0)>0||player._dnf){ applyCarVisual(player,dt,0); return {vF:0,lat:0}; } /* [v71] 横転中・リタイア後は運転しない（横転の積分は dynAll 側） */
   if(player._pitStop){ /* [v40] タイヤ交換中は操作を受け付けず、交換が終わるまで止まる */
@@ -8911,35 +9921,79 @@ function updatePlayer(dt){
     var _spdA=player.vel.length(), _spcA=TRACK_LEN/SAMPLES;
     var _blendA=(pitAuto==='out')?THREE.MathUtils.clamp((_ppfA-0.016)/0.024,0,1):0; /* [v57] 合流ブレンドを 0.016→0.040 に延長（旧0.028では合流途中で操作が戻り、レーン脇のダートへ出ていた） */
     var _ltA=pitThroughLat109(player.idx), _lwA=pitWorkLat109(player.idx), _mixA=1; /* [v109] レーン分け：入りは左（通過）→ボックス手前で右（作業）へ。出は右→左→コースへ */
-    if(pitAuto==='in'){ var _dBxA=-_ppfA*TRACK_LEN; var _ddA=THREE.MathUtils.clamp((24-Math.max(0,_dBxA))/18,0,1); _ddA=_ddA*_ddA*(3-2*_ddA); _mixA=_ddA; } /* [v110] 右（作業レーン）へ寄せるのはボックス直前の24mだけ。それまでは左（通過レーン）を通って止まっている車に当たらない */
+    if(pitAuto==='in'){ var _prevBox138=player._pitBoxOff138; var _tgtBox138=pitPickBox138(player); /* [v138] 埋まっていたら前側のボックスへ */
+      if(_tgtBox138>0&&_prevBox138!==_tgtBox138) notify105('前のボックスが埋まっています — 通過レーンで抜けて前側のボックスに入ります');
+      if(_tgtBox138>0)_ltA-=_psdA*1.0; /* [v138] 追い越すときは通過レーンの内側寄りを通って間隔を空ける */
+      var _dBxA=_tgtBox138-_ppfA*TRACK_LEN;
+      var _ddA=(_tgtBox138>0)?THREE.MathUtils.clamp((14-_dBxA)/12,0,1):THREE.MathUtils.clamp((40-Math.max(0,_dBxA))/26,0,1); /* [v138] 前側ボックスのときは止まっている車の横を通過レーンで抜けてから寄せる */
+      _ddA=_ddA*_ddA*(3-2*_ddA); _mixA=_ddA; }
     else if(pitAuto==='out'){ var _eoA=THREE.MathUtils.clamp(_ppfA/0.010,0,1); _eoA=_eoA*_eoA*(3-2*_eoA); _mixA=1-_eoA; }
     var _loffA=(_ltA+(_lwA-_ltA)*_mixA)*(1-_blendA);
-    if(pitAuto==='rejoin'){ var _cR=sampleAt(player.idx), _nR=normalAt(player.idx); var _sdR=(player.pos.x-_cR.x)*_nR.x+(player.pos.z-_cR.z)*_nR.z; _loffA=_sdR*0.2; } /* [v110] 今の横位置から少しずつコースへ寄せる */
-    var _liA=(player.idx+((pitAuto==='out')?Math.max(6,Math.min(22,Math.round(_spdA*0.38/_spcA))):Math.max(6,Math.min(30,Math.round(_spdA*0.5/_spcA)))))%SAMPLES; /* [v57] 出口では先読みを短くして目標ラインへの追従を速くする */
+    if(pitAuto==='rejoin'){ var _cR=sampleAt(player.idx), _nR=normalAt(player.idx); var _sdR=(player.pos.x-_cR.x)*_nR.x+(player.pos.z-_cR.z)*_nR.z; _loffA=_sdR*0.2;
+      /* [v119] 後ろから速い車が来ている間はコースに入らず端で待つ（復帰時の接触防止） */
+      player._rejoinHold119=false;
+      if(Math.abs(_sdR)>halfAtIdx(player.idx)-1.0){
+        for(var _ri119=0;_ri119<racers.length;_ri119++){ var _ro119=racers[_ri119];
+          if(_ro119===player||_ro119._dnf||_ro119.finished||_ro119._netOff||_ro119._gone) continue;
+          var _gap119=player.progress-_ro119.progress; if(_gap119<=0) continue;
+          var _osp119=_ro119._netDrive?_ro119.vel.length():(_ro119._aiSpeed!=null?_ro119._aiSpeed:_ro119.vel.length());
+          var _close119=_osp119-_spdA;
+          if(_close119>8&&_gap119<40+_close119*1.6){ player._rejoinHold119=true; break; } }
+        if(player._rejoinHold119) _loffA=Math.sign(_sdR)*(halfAtIdx(player.idx)+1.2);
+      }
+    } /* [v110] 今の横位置から少しずつコースへ寄せる */
+    var _liA=(player.idx+((pitAuto==='out')?Math.max(6,Math.min(28,Math.round(_spdA*0.45/_spcA))):Math.max(6,Math.min(30,Math.round(_spdA*0.5/_spcA)))))%SAMPLES; /* [v57] 出口では先読みを短くして目標ラインへの追従を速くする */
     var _cpA=sampleAt(_liA), _cnA=normalAt(_liA);
     var _dhA=Math.atan2(_cpA.x+_cnA.x*_loffA-player.pos.x,_cpA.z+_cnA.z*_loffA-player.pos.z)-player.heading;
     while(_dhA>Math.PI)_dhA-=Math.PI*2; while(_dhA<-Math.PI)_dhA+=Math.PI*2;
-    apSteer=THREE.MathUtils.clamp(-_dhA*(pitAuto==='out'?2.1:1.5),-1,1); /* [v57] 出口では操舵ゲインを上げて合流を確実に終える */
+    apSteer=THREE.MathUtils.clamp(-_dhA*(pitAuto==='out'?1.6:(pitAuto==='in'?1.9:1.5)),-1,1); /* [v115] 入りはゲインを上げてレーンへ確実に寄せる */ /* [v57] 出口では操舵ゲインを上げて合流を確実に終える */
     if(pitAuto==='in'){
-      var _dBoxA=-_ppfA*TRACK_LEN;
-      if(_ppfA>0.004) player._pitAuto='out';
+      var _dBoxA=(player._pitBoxOff138||0)-_ppfA*TRACK_LEN; /* [v138] 目標は選んだボックス */
+      if(_ppfA*TRACK_LEN>(player._pitBoxOff138||0)+23) player._pitAuto='out';
       else if(_ppfA<-0.03){ player._pitAuto=null; pitAuto=null; showPitBox(false); } /* レーンから弾き出されたら自動運転を解除 */
       else if(_dBoxA<=2.2) player._pitAuto='wait';
-      else { var _vAA=Math.sqrt(2*11*Math.max(0,_dBoxA)); if(_dBoxA>4)_vAA=Math.max(_vAA,3.2); _vAA=Math.min(_vAA,30); if(_dBoxA<45)_vAA=Math.min(_vAA,13); /* [v109] 最後の45mはゆっくりにして右レーンへ寄せ切る時間を作る */
-        if(_vF0>_vAA+0.4) apBrk=true; else if(_vF0<_vAA-0.8) apAcc=true; }
+      else { var _vAA=Math.sqrt(2*11*Math.max(0,_dBoxA)); if(_dBoxA>4)_vAA=Math.max(_vAA,3.2); _vAA=Math.min(_vAA,30); if(_dBoxA<45)_vAA=Math.min(_vAA,13);
+        if((player._pitBoxOff138||0)>0)_vAA=Math.min(_vAA,10); /* [v138] 止まっている車の横を抜けるときは少し抑える */
+        var _ahead115=pitCarAhead115(); /* [v138] 同じレーンに車がいる時だけ追突を避ける（順番待ちはしない） */
+        if(_ahead115){ _vAA=Math.min(_vAA,Math.max(0,(_ahead115.gap-6)*1.2)); if(_ahead115.gap<6.5&&_vF0>0.3) apBrk=true; player._inStuck115=0; }
+        else if(_vF0<0.5){ player._inStuck115=(player._inStuck115||0)+dt; /* [v115] 何にも引っかかっていないのに止まったままなら固まりとみなして自動運転を解除する */
+          if(player._inStuck115>2.5){ player._inStuck115=0; player._pitAuto=null; pitAuto=null; showPitBox(false); notify105('自動運転を解除しました — 手動で入れてください'); } }
+        else player._inStuck115=0; /* [v109] 最後の45mはゆっくりにして右レーンへ寄せ切る時間を作る */
+        if(_vF0>_vAA+0.4) apBrk=true; else if(_vF0<_vAA-0.8) apAcc=true; } /* [v138] 前に車がいても速度上限の範囲で進み続ける */
     } else if(pitAuto==='rejoin'){ /* [v110] ダート修理後の復帰：コースへ戻るまで自動で走る */
       player._rejoinT110=(player._rejoinT110||0)+dt;
-      if(_vF0<22) apAcc=true;
+      if(player._rejoinHold119){ if(_vF0<10) apAcc=true; else if(_vF0>13) apBrk=true; } /* [v119] 端でゆっくり待つ */
+      else if(_vF0<22) apAcc=true;
       var _cR2=sampleAt(player.idx), _nR2=normalAt(player.idx);
       var _sdR2=(player.pos.x-_cR2.x)*_nR2.x+(player.pos.z-_cR2.z)*_nR2.z;
-      if((Math.abs(_sdR2)<halfAtIdx(player.idx)-0.3&&_vF0>6)||player._rejoinT110>15){ player._rejoin110=false; pitAuto=null; notify105('コースに復帰しました'); }
+      var _tR2=tangentAt(player.idx); var _hE2=Math.atan2(_tR2.x,_tR2.z)-player.heading; while(_hE2>Math.PI)_hE2-=Math.PI*2; while(_hE2<-Math.PI)_hE2+=Math.PI*2; /* [v112] コースの向きとのずれ */
+      if(Math.abs(_sdR2)<halfAtIdx(player.idx)-1.0&&Math.abs(_hE2)<0.12&&_vF0>6) player._align112=(player._align112||0)+dt; else player._align112=0;
+      if(player._align112>0.4||player._rejoinT110>20){ player._rejoin110=false; player._align112=0; pitAuto=null; notify105('コースに復帰しました'); } /* [v112] コース内に入り、向きがコースの向きに揃ってから手動に戻す */
     } else if(pitAuto==='wait'){
-      if(_ppfA>0.004) player._pitAuto='out'; /* 止まりきれず通り過ぎたら交換せずに出る */
-      else if(_vF0>0.55&&_ppfA<0.0022) apBrk=true; /* [v48] 窓の中で止まりきるための軽いブレーキ（0.55以下では踏まないので後退しない） */
+      if(_ppfA*TRACK_LEN>(player._pitBoxOff138||0)+23) player._pitAuto='out'; /* [v138] 止まりきれず通り過ぎたら交換せずに出る */
+      else if(_vF0>0.55&&_ppfA*TRACK_LEN<(player._pitBoxOff138||0)+13) apBrk=true; /* [v48] 窓の中で止まりきるための軽いブレーキ（0.55以下では踏まないので後退しない） */
+      /* [v115] 止まったのに交換が始まらない（壁際などで作業レーンにいない）まま1.5秒たったら、立ち往生せずに出る */
+      if(_vF0<0.55&&!player._pitStop){ player._waitStuck115=(player._waitStuck115||0)+dt;
+        if(player._waitStuck115>1.5){ player._waitStuck115=0; player._pitAuto='out'; notify105('ボックスに止まれませんでした — そのまま出ます'); } }
+      else player._waitStuck115=0;
     } else if(pitAuto==='out'){
-      apAcc=true;
       var _cA2=sampleAt(player.idx), _nA2=normalAt(player.idx);
       var _sdA2=((player.pos.x-_cA2.x)*_nA2.x+(player.pos.z-_cA2.z)*_nA2.z)*_psdA;
+      /* [v119] 合流し終わるまで速度を抑える。先のコーナー曲率でも抑える
+         （スパの出口はラ・ソースのヘアピンで、速いと曲がり切れず外の壁へ膨らむ） */
+      if(_sdA2>halfAtIdx(player.idx)+1.0){
+        var _capOut119=36, _scan119=Math.min(SAMPLES-1,Math.round(200/_spcA));
+        for(var _li119=4;_li119<_scan119;_li119+=4){
+          var _av119=curvature[(player.idx+_li119)%SAMPLES];
+          var _av119b=curvature[(player.idx+_li119+2)%SAMPLES]; if(_av119b>_av119) _av119=_av119b;
+          var _kap119=_av119/(12*_spcA);
+          if(_kap119>0.0095){ var _vC119=Math.sqrt(16/Math.max(0.002,_kap119-0.008))*1.15;
+            var _allow119=Math.sqrt(_vC119*_vC119+2*20*(_li119*_spcA));
+            if(_allow119<_capOut119) _capOut119=_allow119; }
+        }
+        if(_vF0<_capOut119-1) apAcc=true; else if(_vF0>_capOut119+1.5) apBrk=true;
+      }
+      else apAcc=true;
       if((_ppfA>0.030&&_sdA2<halfAtIdx(player.idx)+0.5)||_ppfA>0.052){ player._pitAuto=null; pitAuto=null; showPitBox(false); } /* [v57] 合流が終わるまで自動運転を続ける（上限0.052） */
     }
   }
@@ -8991,11 +10045,11 @@ function updatePlayer(dt){
   var _inLane=(_pf>-0.025&&_pf<0.025)&&(_sd0*COURSES[courseIdx].pitSide>halfAtIdx(player.idx)+0.5); /* [v48] 区間短縮に合わせる */
   player._inPit=_inLane;
   { var _wOff92=halfAtIdx(player.idx)+2.0, _sdP92=_sd0*COURSES[courseIdx].pitSide; /* [v92] 入口通過の記録：ウォールのラインをコース側→レーン側へ越えた瞬間だけを「入口を通過した」とする。ウォール擦りでは中心は最大でも half+1.65 止まりで、ラインを越えない */
-    if(player._pitSdPrev92!=null&&Math.abs(_sdP92-player._pitSdPrev92)<1.2&&player._pitSdPrev92<=_wOff92&&_sdP92>_wOff92&&_pf>-0.034&&_pf<-0.0135){
+    if(player._pitSdPrev92!=null&&Math.abs(_sdP92-player._pitSdPrev92)<1.2&&player._pitSdPrev92<=_wOff92&&_sdP92>_wOff92&&_pf>-0.034&&_pf<-0.0085){
       var _tn92=tangentAt(player.idx), _al92=Math.sin(player.heading)*_tn92.x+Math.cos(player.heading)*_tn92.z;
       var _vf92=player.vel.x*Math.sin(player.heading)+player.vel.z*Math.cos(player.heading);
       if(_al92>0.5&&_vf92>1) player._pitEntry92=true; }
-    else if(_sdP92>_wOff92+0.35&&_pf>-0.034&&_pf<-0.0135){ /* レーン内深く（ウォールのラインより内側）に正対・前進でいる場合も入口通過とみなす：越えた瞬間を観測できない入り方（レーン内へ直接置かれた場合等）を拾う。ウォール擦りは half+1.65 止まりで、ここには絶対に来ない */
+    else if(_sdP92>_wOff92+0.35&&_pf>-0.034&&_pf<-0.0085){ /* レーン内深く（ウォールのラインより内側）に正対・前進でいる場合も入口通過とみなす：越えた瞬間を観測できない入り方（レーン内へ直接置かれた場合等）を拾う。ウォール擦りは half+1.65 止まりで、ここには絶対に来ない */
       var _tn92b=tangentAt(player.idx), _al92b=Math.sin(player.heading)*_tn92b.x+Math.cos(player.heading)*_tn92b.z;
       var _vf92b=player.vel.x*Math.sin(player.heading)+player.vel.z*Math.cos(player.heading);
       if(_al92b>0.5&&_vf92b>1) player._pitEntry92=true; }
@@ -9049,7 +10103,7 @@ function updatePlayer(dt){
   }
   /* [v48] ピットウォール：ウォールのある区間（±0.016）では壁のラインを越えられない。入口・出口の隙間だけが通り道 */
   { var _wf=player.idx/SAMPLES; if(_wf>0.5)_wf-=1;
-    if(Math.abs(_wf)<=0.016){
+    if(_wf>=-0.008&&_wf<=0.016){ /* [v115] 壁の区間に合わせる */
       var _wc=sampleAt(player.idx), _wn=normalAt(player.idx), _ps=COURSES[courseIdx].pitSide;
       var _sdP=((player.pos.x-_wc.x)*_wn.x+(player.pos.z-_wc.z)*_wn.z)*_ps, _wOff=halfAtIdx(player.idx)+2.0;
       var _laneSide=(player._pitSdP!=null)?(player._pitSdP>_wOff):(_sdP>_wOff);
@@ -9136,6 +10190,16 @@ function wreckLift(r){ /* [v72] 今の姿勢（ロール・ピッチ）で車体
   return -mn;
 }
 function applyCarVisual(r,dt,lat){
+  /* [v123] AI車はカメラから70m超で間引きジオメトリに差し替え（影の描画も一緒に軽くなる） */
+  if(!r.isPlayer&&r.mesh.userData.bodyLodGeo123){
+    var _d123=r.pos.distanceToSquared(camera.position);
+    var _far123=_d123>4900; /* [v128] LOD復活（70m超で間引き） */
+    if(_far123!==r.mesh.userData.lodFar123){
+      r.mesh.userData.lodFar123=_far123;
+      if(r.mesh.userData.bodyMesh) r.mesh.userData.bodyMesh.geometry=_far123?r.mesh.userData.bodyLodGeo123:r.mesh.userData.bodyGeo;
+      if(r.mesh.userData.driverMesh&&r.mesh.userData.driverLodGeo123) r.mesh.userData.driverMesh.geometry=_far123?r.mesh.userData.driverLodGeo123:window.__modelParts.driver;
+    }
+  }
   r.mesh.position.copy(r.pos);
   var slip=r.isPlayer? THREE.MathUtils.clamp((r.vel.dot(new THREE.Vector3(Math.cos(r.heading),0,-Math.sin(r.heading))))*0.012,-0.14,0.14):0;
   r._hIdx=nearestIndex(r.pos,(r._hIdx!==undefined?r._hIdx:(r.idx||0))).idx; /* [v49] 描画用サンプル位置を自己維持 */
@@ -9302,12 +10366,12 @@ function extractTris(geo,list){
   if(uv) g.setAttribute('uv',new THREE.Float32BufferAttribute(nu,2));
   g.setIndex(ni); return g;
 }
-function spawnDebris(geo,mat,wx,wy,wz,vx,vy,vz,avx,avy,avz,rad,kind){
+function spawnDebris(geo,mat,wx,wy,wz,vx,vy,vz,avx,avy,avz,rad,kind,owner){ /* [v117] owner=部品の持ち主（修理されたら消す） */
   if(!geo) return;
   if(debris.length>=36){ var old=null; for(var i=0;i<debris.length;i++) if(debris[i].rest){ old=debris[i]; break; }
     if(!old) old=debris[0]; scene.remove(old.mesh); debris.splice(debris.indexOf(old),1); }
   var m=new THREE.Mesh(geo,mat); m.castShadow=true; m.position.set(wx,wy,wz); scene.add(m);
-  debris.push({mesh:m,vx:vx,vy:vy,vz:vz,avx:avx,avy:avy,avz:avz,rad:rad,kind:kind,rest:false,cd:0.4,hIdx:0});
+  debris.push({mesh:m,vx:vx,vy:vy,vz:vz,avx:avx,avy:avy,avz:avz,rad:rad,kind:kind,owner:owner||null,rest:false,cd:0.4,hIdx:0}); /* [v117] */
 }
 function detachWheel(r,front,sideSign,imp){
   var ws=(r.mesh&&r.mesh.userData.wheels)||[];
@@ -9321,7 +10385,7 @@ function detachWheel(r,front,sideSign,imp){
       var geo=(window.__modelParts&&window.__modelParts.wheels[i])||null;
       spawnDebris(geo,wheelMat(),wx,wy,wz,
         r.vel.x+rx*sideSign*(2+imp*0.15)+fx*0.8, 2.2+imp*0.12, r.vel.z+rz*sideSign*(2+imp*0.15)+fz*0.8,
-        Math.random()*6-3, Math.random()*4-2, Math.random()*6-3, 0.37,'wheel');
+        Math.random()*6-3, Math.random()*4-2, Math.random()*6-3, 0.37,'wheel',r); /* [v117] */
       return;
     }
   }
@@ -9339,7 +10403,7 @@ function detachWing(r,front){
   /* spawn with the car's transform so the part starts exactly in place */
   spawnDebris(geo,bm.material[0]||bm.material,wp.x,wp.y,wp.z,
     r.vel.x-fx*(front?-2.5:2.5), 2.0, r.vel.z-fz*(front?-2.5:2.5),
-    Math.random()*3-1.5, Math.random()*2-1, Math.random()*3-1.5, front?0.8:0.7, front?'fw':'rw');
+    Math.random()*3-1.5, Math.random()*2-1, Math.random()*3-1.5, front?0.8:0.7, front?'fw':'rw',r); /* [v117] */
   var dd=debris[debris.length-1]; if(dd) dd.mesh.quaternion.copy(wq);
 }
 function stepDebris(dt){
@@ -9382,9 +10446,13 @@ function stepDebris(dt){
     }
   }
 }
+function clearDebrisOf117(r){ /* [v117] 車が修理されたら、その車の部品はコース上から消える（本人の指定） */
+  for(var i=debris.length-1;i>=0;i--){ if(debris[i].owner===r){ scene.remove(debris[i].mesh); debris.splice(i,1); } }
+}
 function clearDebris(){
   for(var i=0;i<debris.length;i++) scene.remove(debris[i].mesh);
   debris.length=0;
+  YF114.list.length=0; /* [v114] レース開始時にイエローフラッグを消す */
   racers.forEach(function(r){ r._fwGone=false; r._rwGone=false; r._wreckRest=false; r._restZ=undefined;
     var u=r.mesh?r.mesh.userData:null; if(!u) return;
     if(u.bodyMesh&&u.bodyMat&&Array.isArray(u.bodyMesh.material)){ u.bodyMesh.material[1]=u.bodyMat; u.bodyMesh.material[2]=u.bodyMat; }
@@ -9426,7 +10494,7 @@ function dentBody(r,hit,imp){ /* [v80] 車体の大破：凹み＋（強けれ�
     for(var s80=0;s80<ns;s80++){
       spawnDebris(SHARD_GEO,u.bodyMat,hit.cx,(r.pos.y||0)+0.45,hit.cz,
         r.vel.x+hit.nx*(2+imp*0.18)+(Math.random()*2-1)*1.6, 2.4+imp*0.14+Math.random()*1.2, r.vel.z+hit.nz*(2+imp*0.18)+(Math.random()*2-1)*1.6,
-        Math.random()*7-3.5, Math.random()*7-3.5, Math.random()*7-3.5, 0.3,'shard'); } }
+        Math.random()*7-3.5, Math.random()*7-3.5, Math.random()*7-3.5, 0.3,'shard',r); } } /* [v117] */
 }
 function restoreDents(){ /* [v80] レース開始時に車体を元に戻す */
   racers.forEach(function(r){ var u=r.mesh&&r.mesh.userData; if(!u||!u._dented) return;
@@ -9629,7 +10697,7 @@ function stepRoll(r,dt){ /* [v76] 剛体物理：8隅の接触をインパルス
     r.pos.x-=nn.x*sd*over; r.pos.z-=nn.z*sd*over; }
   /* 静止判定：隅が地面に着いて勢いが尽きたら、その姿勢のまま確定 */
   var spdA=Math.hypot(r.vel.x,r.vel.z), om=Math.max(Math.abs(r._spin||0),Math.abs(r._rollv||0),Math.abs(r._pitchv||0));
-  if((r._contacts||0)>=2&&spdA<0.8&&Math.abs(r._vz||0)<0.8&&om<0.7&&Math.abs(upSet88)>0.45) r._settleT=(r._settleT||0)+dt; else r._settleT=0; /* [v88] 不安定姿勢（|上向きY|<=0.45）では静止を確定しない。接触は2隅から（屋根寄りかかりの2隅静止を拾う） */
+  if((r._contacts||0)>=2&&spdA<2.78&&Math.abs(r._vz||0)<0.8 /* [v115] 10km/h未満で静止確定（本人の指定：完全停止を待たない） */&&om<0.7&&Math.abs(upSet88)>0.45) r._settleT=(r._settleT||0)+dt; else r._settleT=0; /* [v88] 不安定姿勢（|上向きY|<=0.45）では静止を確定しない。接触は2隅から（屋根寄りかかりの2隅静止を拾う） */
   if(((r._settleT||0)>0.2&&Math.abs(upSet88)>0.45)||((r._calm88||0)>1.2&&Math.abs(upSet88)>0.45)||(r._rollT<=0&&Math.abs(upSet88)>0.8)){ /* [v88] _rollT期限切れの確定は十分に寝た姿勢（|upY|>0.8）だけ。0.5付近の傾きで凍らせない [v88] 第2項は追加検証の第2静止ゲート（calm88） */
     if(Math.abs(upSet88)<0.80){ /* [v88] 静止確定の瞬間だけ、深い傾き（0.45<|upY|<0.80＝斜面では起こらない角度）を
        最も近い寝た姿勢へ揃える。本人の確定仕様「静止時は必ず寝た姿勢（正常か上下逆）」を v76 の
@@ -9718,6 +10786,7 @@ function scBuildMesh103(){
 }
 function rcCanRejoin103(r){ return racers.some(function(o){ return o!==r&&!o._dnf&&!o.finished&&inRace(o); }); }
 function repairCarVisual104(r){ /* [v104] 1台分の見た目を完全修復する（凹み・ウイング・ホイール） */
+  clearDebrisOf117(r); /* [v117] 修理された時点でその車の部品を消す */
   var u=r.mesh?r.mesh.userData:null; if(!u) return;
   if(u._dented){ u.bodyGeo=u._baseGeo; u.bodyLowGeo=u._baseLow; if(u.bodyMesh) u.bodyMesh.geometry=u._baseGeo;
     if(u._dentGeo) u._dentGeo.dispose(); if(u._dentLow) u._dentLow.dispose(); u._dentGeo=null; u._dentLow=null; u._dented=false; }
@@ -9750,41 +10819,97 @@ function pitWaitStart105(r, isFault){ /* [v106] 大クラッシュした車は�
   var LEN=TRACK_LEN, sf=pitSlotFrac106(slot);
   var frac0=((towStart/LEN)%1+1)%1;
   var delta=(((sf-frac0)%1)+1)%1*LEN;
-  var idxS=Math.floor(frac0*SAMPLES)%SAMPLES, cS=sampleAt(idxS), nS=normalAt(idxS);
+  /* [v131] スパ左ダートで現地修理にならず遠くへ運ばれた問題：横転中はr.idxが
+     止まった位置とずれるため、実位置から最も近いサンプルを全域探索で求め直す */
+  var idxS=Math.floor(frac0*SAMPLES)%SAMPLES;
+  { var _bd131=1e18;
+    for(var _si131=0;_si131<SAMPLES;_si131+=4){
+      var _sp131=sampleAt(_si131);
+      var _dd131=(_sp131.x-r.pos.x)*(_sp131.x-r.pos.x)+(_sp131.z-r.pos.z)*(_sp131.z-r.pos.z);
+      if(_dd131<_bd131){ _bd131=_dd131; idxS=_si131; }
+    }
+    for(var _sj131=-4;_sj131<=4;_sj131++){
+      var _sk131=((idxS+_sj131)%SAMPLES+SAMPLES)%SAMPLES;
+      var _sp132=sampleAt(_sk131);
+      var _dd132=(_sp132.x-r.pos.x)*(_sp132.x-r.pos.x)+(_sp132.z-r.pos.z)*(_sp132.z-r.pos.z);
+      if(_dd132<_bd131){ _bd131=_dd132; idxS=_sk131; }
+    }
+    var _ts131=Math.floor(towStart/LEN0)*LEN0+(idxS/SAMPLES)*LEN0;
+    if(_ts131<towStart-LEN0/2)_ts131+=LEN0; else if(_ts131>towStart+LEN0/2)_ts131-=LEN0;
+    towStart=_ts131; frac0=((towStart/LEN)%1+1)%1;
+    delta=(((sf-frac0)%1)+1)%1*LEN;
+  }
+  var cS=sampleAt(idxS), nS=normalAt(idxS);
   var startLat=(r.pos.x-cS.x)*nS.x+(r.pos.z-cS.z)*nS.z; /* [v106] 止まった位置の横オフセット。運び始めはここから滑らかに端へ寄せる */
   var w={target:target,mode:mode,rank:rank,cross:null,phase:'wait',fault:!!isFault,slot:slot,towProg:towStart,boxProg:towStart+delta,exProg:0,exSpd:0,_tPrev:null,_tSpd:30,holdProg:0,endProg:0,startLat:startLat,towStartProg:towStart,startHeading:r.heading,startPos:{x:r.pos.x,y:r.pos.y,z:r.pos.z}};
+  { /* [v113] 壊れた車が既にダート（グラベル／草地）の中にある時は、運ばずにその場で修理する */
+    var _kind113=surfKindAt(r.pos.x, r.pos.z, idxS);
+    var _onDirt121=(_kind113==='gravel'||_kind113==='grass');
+    /* [v131] コース端の外（半幅+0.5m超）で止まった車は、路面種別の判定によらず
+       その場で修理する。アスファルトランオフや判定の隙間で遠くへ運ばれるのを防ぐ */
+    if(Math.abs(startLat)>=halfAtIdx(idxS)+0.5) _onDirt121=true;
+    if(!_onDirt121&&Math.abs(startLat)>=halfAtIdx(idxS)-1.5){ /* [v121] ダート判定を優しく（本人の指定）：車体の一部がダートにかかっていれば現地修理 */
+      var _sh121=Math.sin(r.heading), _ch121=Math.cos(r.heading);
+      var _pts121=[[2.2,0],[-2.2,0],[0,1.2],[0,-1.2],[2.2,1.2],[2.2,-1.2],[-2.2,1.2],[-2.2,-1.2]];
+      for(var _pi121=0;_pi121<_pts121.length&&!_onDirt121;_pi121++){
+        var _px121=r.pos.x+_sh121*_pts121[_pi121][0]+_ch121*_pts121[_pi121][1];
+        var _pz121=r.pos.z+_ch121*_pts121[_pi121][0]-_sh121*_pts121[_pi121][1];
+        var _pk121=surfKindAt(_px121,_pz121,idxS);
+        if(_pk121==='gravel'||_pk121==='grass') _onDirt121=true;
+      }
+    }
+    if(_onDirt121){
+      w.phase='repair'; w.repairT=0; w.dirtProg=towStart; w.dirtSide=startLat>=0?1:-1; w.dirtLat=startLat; w.dir=1; w.tProg=towStart; w.tLat=startLat;
+      w.crew110=dirtCrewBuild110();
+      r._pitWait105=w; r._scPit103=true;
+      yfRegister114(r,'big'); /* [v114] 現地修理でも登録する（既にダートの中なので有効にはならない） */
+      if(r.isPlayer) notify105('すでにダートの中 — その場で修理します');
+      return;
+    } }
   { /* [v107] 積載トラックが迎えに来る：140m手前のコース端に現れて、壊れた車の所まで走ってくる。車自体はその場で動かない */
-    w.tProg=towStart-140; w.tSpd=0; w.loadT=0; w.truckState='come';
+    w.tProg=towStart-45; w.tSpd=22; /* [v121] 運び始めるまでを約3倍速く（本人の指定）：出現位置を140m手前→45m手前、走りながら出現 */ w.loadT=0; w.truckState='come';
     var frSp=((w.tProg/LEN)%1+1)%1, spIdx=Math.floor(frSp*SAMPLES)%SAMPLES, sd0=COURSES[courseIdx].pitSide;
     var eM=Math.min(halfAtIdx(spIdx)+2.5, fenceOff85(spIdx,sd0)-1.75); if(eM<halfAtIdx(spIdx)-1.5) eM=halfAtIdx(spIdx)-1.5;
     w.tLat=sd0*eM;
     var t0=tangentAt(spIdx); w.tHeading=Math.atan2(t0.x,t0.z);
     w.truck=truckBuild107(); scene.add(w.truck); truckPlace107(w);
   }
-  { /* [v109] 運ぶ先はピットではなく最寄りのダート（グラベル）。前後どちらでも近い方 */
-    var dIdx0=Math.floor(frac0*SAMPLES)%SAMPLES, spc9=LEN/SAMPLES, found9=null;
+  { /* [v138] 運ぶ先は最寄りの草地（コース脇の草地に降ろす）。草地が無ければ最寄りのグラベル */
+    var dIdx0=Math.floor(frac0*SAMPLES)%SAMPLES, spc9=LEN/SAMPLES, found9=null, gravel9=null;
     for(var dd9=0; dd9<=900&&!found9; dd9+=2){
       var dirs9=dd9===0?[0]:[dd9,-dd9];
       for(var di9=0;di9<dirs9.length&&!found9;di9++){
         var cand9=((dIdx0+dirs9[di9])%SAMPLES+SAMPLES)%SAMPLES;
         for(var si9=0;si9<2&&!found9;si9++){ var sgn9=si9?-1:1;
           var cc9=sampleAt(cand9), nn9=normalAt(cand9), hl9=halfAtIdx(cand9)+4.2;
-          if(surfKindAt(cc9.x+nn9.x*sgn9*hl9, cc9.z+nn9.z*sgn9*hl9, cand9)==='gravel') found9={dProg:dirs9[di9]*spc9, side:sgn9, idx:cand9};
+          var _k138=surfKindAt(cc9.x+nn9.x*sgn9*hl9, cc9.z+nn9.z*sgn9*hl9, cand9);
+          if(_k138==='grass') found9={dProg:dirs9[di9]*spc9, side:sgn9, idx:cand9, kind:'grass'};
+          else if(_k138==='gravel'&&!gravel9) gravel9={dProg:dirs9[di9]*spc9, side:sgn9, idx:cand9, kind:'gravel'};
         }
       }
     }
-    if(found9){ w.dirtProg=towStart+found9.dProg; w.dirtSide=found9.side; w.dirtLat=found9.side*(halfAtIdx(found9.idx)+4.2);
+    if(!found9) found9=gravel9; /* [v138] 草地が無いコースだけグラベル */
+    if(found9){ w.dirtProg=towStart+found9.dProg; w.dirtSide=found9.side; w.dirtLat=found9.side*(halfAtIdx(found9.idx)+4.2); w.dirtKind138=found9.kind;
+      { /* [v113] トラックは入口で止まらず、車（荷台の後ろに降りる）が草地／グラベルの中に降りる位置まで進める */
+        var _dir113=(found9.dProg>=0)?1:-1, _pl113=0;
+        for(var _pj113=1;_pj113<=60;_pj113++){ var _pc113=((found9.idx+_dir113*_pj113*2)%SAMPLES+SAMPLES)%SAMPLES; var _cc113=sampleAt(_pc113), _nn113=normalAt(_pc113), _hl113=halfAtIdx(_pc113)+4.2;
+          if(surfKindAt(_cc113.x+_nn113.x*found9.side*_hl113, _cc113.z+_nn113.z*found9.side*_hl113, _pc113)!==found9.kind) break; _pl113=_pj113*2*spc9; }
+        w.dirtProg+=_dir113*((_pl113<19)?_pl113/2:Math.min(13,_pl113-6)); }
       /* [v111] 同じダートに向かう回収車が既にいれば、停車位置を進行方向の手前へ13mずつずらす（先行車を追い越さずに並べる＝同時に進入・修理できる） */
       var dirD=(w.dirtProg>=towStart)?1:-1; w.dir=dirD;
       /* [v111] 進入方向の先に既存の停車位置があると、すり抜け防止の間隔（13m）で手前から進めなくなる。塞いでいる先行車の手前に自分の停車位置を移して、待たずに並べる */
-      var blk111=[]; racers.forEach(function(o){ var ow=o._pitWait105; if(ow&&ow.dirtProg!=null&&ow.phase!=='done'&&ow.dirtSide===w.dirtSide){ if((ow.dirtProg-towStart)*dirD>=-2&&(ow.dirtProg-w.dirtProg)*dirD<=0.1) blk111.push(ow.dirtProg); } }); /* [v111] 塞ぐのは「自分の壊れた位置より先で、自分の停車位置より手前」にある先行車だけ */
+      var blk111=[]; racers.forEach(function(o){ var ow=o._pitWait105; if(ow&&ow.dirtProg!=null&&ow.phase!=='done'&&ow.dirtSide===w.dirtSide){ if((ow.dirtProg-towStart)*dirD>=-2&&(ow.dirtProg-w.dirtProg)*dirD<=13) blk111.push(ow.dirtProg); } }); /* [v111] 塞ぐのは「自分の壊れた位置より先で、自分の停車位置より手前」にある先行車だけ */
       if(blk111.length){ var eM111=dirD>0?Math.min.apply(null,blk111):Math.max.apply(null,blk111); w.dirtProg=eM111-dirD*13; w.dirtLat+=w.dirtSide*(blk111.length%2)*1.8; w.dirtSlot111=blk111.length; } }
     else { var sdF=COURSES[courseIdx].pitSide; w.dirtProg=towStart+80; w.dirtSide=sdF; w.dirtLat=sdF*(halfAtIdx(dIdx0)+3.6); }
+    { /* [v120] 修理地点がピットレーン区間（frac -0.035〜0.045・ピット側）に入ったらピット出口の先（frac 0.055）へずらす。モナコ・富士はグラベルが無く代替地点がピット内になることがあった */
+      var _df120=((w.dirtProg/LEN)%1+1)%1; if(_df120>0.5)_df120-=1;
+      if(w.dirtSide===COURSES[courseIdx].pitSide&&_df120>-0.035&&_df120<0.045) w.dirtProg+=(0.055-_df120)*LEN; }
     w.dir=(w.dirtProg>=towStart)?1:-1; w.turnT=0;
   }
   r._pitWait105=w;
   r._scPit103=true;
   if(target){ var exitP=0.032*LEN; var k=Math.ceil((target.progress-exitP)/LEN); var cross=k*LEN+exitP; if(cross<=target.progress+1) cross+=LEN; w.cross=cross; }
+  yfRegister114(r,'big'); /* [v114] 大クラッシュの回収が始まったらイエローフラッグ */
 }
 function pitPlaceAt106(r, prog, lat){ /* [v110] サンプル間を補間して段差（ガクガク）を無くす */
   var LEN=TRACK_LEN, fr=((prog/LEN)%1+1)%1, fI=fr*SAMPLES, i0=Math.floor(fI)%SAMPLES, i1=(i0+1)%SAMPLES, fk=fI-Math.floor(fI);
@@ -9826,7 +10951,7 @@ function truckPlace107(w){ var pp=pathPoint107(w.tProg, w.tLat);
   if(w._smP){ var _kP=0.45; w._smP.x+=(pp.x-w._smP.x)*_kP; w._smP.y+=(pp.y-w._smP.y)*_kP; w._smP.z+=(pp.z-w._smP.z)*_kP; }
   else { w._smP={x:pp.x,y:pp.y,z:pp.z}; }
   w.truck.position.set(w._smP.x,w._smP.y,w._smP.z);
-  if(w.tHeadingD==null) w.tHeadingD=w.tHeading; else { var dhD111=w.tHeading-w.tHeadingD; while(dhD111>Math.PI)dhD111-=2*Math.PI; while(dhD111<-Math.PI)dhD111+=2*Math.PI; w.tHeadingD+=dhD111*0.20; } /* [v111] 向きは段差なく滑らかに（ふらふら対策） */
+  if(w.tHeadingD==null) w.tHeadingD=w.tHeading; else { var dhD111=w.tHeading-w.tHeadingD; while(dhD111>Math.PI)dhD111-=2*Math.PI; while(dhD111<-Math.PI)dhD111+=2*Math.PI; w.tHeadingD+=dhD111*0.14; /* [v116] 接近が速くなった分、向きの減衰を強める */ } /* [v111] 向きは段差なく滑らかに（ふらふら対策） */
   w.truck.rotation.set(0,w.tHeadingD,0);
   if(w.truck.userData.bedG){ w.truck.userData.bedG.rotation.x=-(w.bedTilt||0); w.truck.userData.bedG.position.z=0.6-(w.bedSlide||0); } /* [v110] */
   if(w.truck.userData.beacon) w.truck.userData.beacon.material.color.setHex(Math.floor(raceTime*2.4)%2?0xff8c1a:0x552f00); }
@@ -9839,8 +10964,8 @@ function truckCap107(w){ /* 前の回収車・待機車に追いついて被ら�
 function truckApproach107(r, w, dt){ /* [v107] トラックが壊れた車の所まで走ってくる。車はその場で動かない */
   var LEN=TRACK_LEN, sd=COURSES[courseIdx].pitSide;
   var dist=w.towStartProg-7.5-w.tProg; /* [v110] 車の7.5m手前で止まり、荷台を後ろへ出して載せる */
-  var want=Math.max(0,Math.min(30, dist*0.75));
-  if(w.tSpd<want) w.tSpd=Math.min(want,w.tSpd+13*dt); else w.tSpd=Math.max(want,w.tSpd-26*dt);
+  var want=Math.max(0,Math.min(38, Math.sqrt(90*Math.max(0,dist)))); /* [v121] ブレーキング曲線で最後まで速度を落とさず接近 */
+  if(w.tSpd<want) w.tSpd=Math.min(want,w.tSpd+50*dt); else w.tSpd=Math.max(want,w.tSpd-70*dt); /* [v121] */
   w.tProg=Math.min(w.tProg+w.tSpd*dt, w.towStartProg-7.5);
   var fr=((w.tProg/LEN)%1+1)%1, idx=Math.floor(fr*SAMPLES)%SAMPLES;
   var eM=Math.min(halfAtIdx(idx)+2.5, fenceOff85(idx,sd)-1.75); if(eM<halfAtIdx(idx)-1.5) eM=halfAtIdx(idx)-1.5;
@@ -9851,7 +10976,7 @@ function truckApproach107(r, w, dt){ /* [v107] トラックが壊れた車の所
   w.tLat=lat;
   var t0=tangentAt(idx); w.tHeading=Math.atan2(t0.x,t0.z);
   truckPlace107(w);
-  if(w.towStartProg-7.5-w.tProg<=0.05){
+  if(w.towStartProg-7.5-w.tProg<=0.25){ /* [v116] 到着判定を緩めて這う時間を削る */
     w.phase='load'; w.loadT=0; w.truckState='load'; w.bedTilt=0; w.bedSlide=0; w.groundY110=r.pos.y;
     w.fromPos={x:r.pos.x,y:r.pos.y,z:r.pos.z}; w.fromHeading=r.heading; w.fromRoll=r._roll||0; w.fromPitch=r._pitch||0; w.fromZ=r._z||0;
     w.rollT=Math.round(w.fromRoll/Math.PI)*Math.PI; w.pitchT=Math.round(w.fromPitch/Math.PI)*Math.PI;
@@ -9867,7 +10992,7 @@ function bedPoint110(w, lz){ /* [v110] 荷台ローカル座標 z → ワール�
   return { x:w.truck.position.x+lz2*sh, y:w.truck.position.y+ly2, z:w.truck.position.z+lz2*ch };
 }
 function truckLoad107(r, w, dt){ /* [v110] 実物の積載車の動き：荷台が後ろへスライドして傾き、車をウインチで引き上げてから、荷台ごと水平に戻る */
-  w.loadT+=dt/4.4; var u=Math.min(1,w.loadT);
+  w.loadT+=dt/0.7; /* [v121] 積載も約2倍速に */ var u=Math.min(1,w.loadT); /* [v112] 積載は 4.4秒→2.7秒に短縮（トラックが止まってから車を乗せ終えるまでの待ちを減らす） */
   var sm=function(x){ x=THREE.MathUtils.clamp(x,0,1); return x*x*(3-2*x); };
   var env=Math.min(sm(u/0.16), 1-sm((u-0.78)/0.22)); /* 荷台の出入り：最初に出て、最後に戻る */
   w.bedTilt=0.23*env; w.bedSlide=1.2*env;
@@ -9896,7 +11021,7 @@ function carriedMeshSync109(r){ /* [v109] 荷台の車の見た目をトラッ�
   }
 }
 function truckTurn109(r, w, dt){ /* [v109] ダートが後方にあるときは、載せたままその場で180度向きを変える */
-  w.turnT+=dt/1.8; var k=Math.min(1,w.turnT); k=k*k*(3-2*k);
+  w.turnT+=dt/0.9; /* [v121] 方向転換も2倍速に */ var k=Math.min(1,w.turnT); k=k*k*(3-2*k);
   w.tHeading=w.pathStartHeading+Math.PI*k;
   truckPlace107(w);
   var bp=pathPoint107(w.tProg, w.tLat), bpB2=bedPoint110(w,-1.15);
@@ -9908,7 +11033,11 @@ function truckTurn109(r, w, dt){ /* [v109] ダートが後方にあるときは�
 function truckCap109(w){ /* [v109] 進行方向の前方にいる他の回収車・回収待ちの車には追いついて止まる */
   var dir=w.dir||1, cap=w.dirtProg;
   racers.forEach(function(o){ if(o._pitWait105&&o._pitWait105!==w){ var ow=o._pitWait105; if(ow.phase==='box'||ow.phase==='exit') return;
-    var op=ow.tProg; if(dir>0){ if(op>w.tProg+0.1) cap=Math.min(cap,op-11); } else { if(op<w.tProg-0.1) cap=Math.max(cap,op+11); } } }); /* [v111] 間隔は13→11m（トラック全長約8.7m＋余裕。停車位置が12m差でも並べるように） */
+    if(!ow.truck) return; /* [v113] トラックの無い現地修理は進路を塞がない */
+    var op=ow.tProg;
+    if(ow.phase==='done'){ if(ow.truckState==='leaving'&&ow.leaveProg!=null) op=ow.leaveProg; else if(!ow.truck||ow.truckState==='gone') return; } /* [v112] 去った回収車の残像（凍結した位置）では止めない。去り際は実際の位置で判定 */
+    else if((ow.phase==='unload'||ow.phase==='repair')&&ow.dirtSide!==w.dirtSide) return; /* [v112] 反対側のダートに停車中なら進路は重ならない */
+    if(dir>0){ if(op>w.tProg+0.1) cap=Math.min(cap,op-11); } else { if(op<w.tProg-0.1) cap=Math.max(cap,op+11); } } }); /* [v111] 間隔は13→11m（トラック全長約8.7m＋余裕。停車位置が12m差でも並べるように） */
   return cap;
 }
 function pitTeleport109(r, w){ /* [v109] ダートに着いたらピット（右サイドのスロット）へテレポート。修理済みの状態で現れる */
@@ -9926,7 +11055,12 @@ function pitTeleport109(r, w){ /* [v109] ダートに着いたらピット（右
 function truckCarry107(r, w, dt){ /* [v109] 荷台に載せたまま最寄りのダートまで運ぶ。車は荷台の上で固定（姿勢も位置も変わらない）。着いたらピットへテレポート */
   var LEN=TRACK_LEN, dir=w.dir||1, sd=w.dirtSide;
   var cap=truckCap109(w);
+  var _tp113=w.tProg;
   if(dir>0) w.tProg=Math.min(w.tProg+30*dt, cap); else w.tProg=Math.max(w.tProg-30*dt, cap);
+  w._still113=(Math.abs(w.tProg-_tp113)<0.01)?(w._still113||0)+dt:0; /* [v113] キャップで止められている時間を数える */
+  { var _blk112=false; racers.forEach(function(o){ var ow=o._pitWait105; if(ow&&ow!==w&&ow.truck&&ow.dirtSide===w.dirtSide&&(ow.phase==='unload'||ow.phase==='repair'||(ow.phase==='carry'&&(ow._still113||0)>0.5))){ var _dd112=(ow.tProg-w.tProg)*dir; if(_dd112>0&&_dd112<16) _blk112=true; } });
+    var _cap112=(dir>0)?(cap<w.dirtProg-0.01&&w.tProg>=cap-0.01):(cap>w.dirtProg+0.01&&w.tProg<=cap+0.01);
+    if(_blk112&&_cap112){ w.capWait112=(w.capWait112||0)+dt; if(w.capWait112>2) w.dirtProg=w.tProg; } else w.capWait112=0; } /* [v112] 停車中の回収車に2秒以上塞がれたら、その場で降ろす [v113] 搬送中でも止まっている回収車同士のすれ違い待ち（デッドロック）にも広げた */
   var remain=(w.dirtProg-w.tProg)*dir;
   var fr=((w.tProg/LEN)%1+1)%1, idx=Math.floor(fr*SAMPLES)%SAMPLES;
   var dTow=(w.tProg-w.pathStartProg)*dir;
@@ -9957,10 +11091,10 @@ function truckCarry107(r, w, dt){ /* [v109] 荷台に載せたまま最寄りの
   r.idx=idx; r._hIdx=idx; r.heading=(w.tHeadingD!=null?w.tHeadingD:w.tHeading); /* [v111] */ r._z=w.bedZ;
   r.vel.set(0,0,0); if(!r.isPlayer){ r.aiT=fr; r._off=latTow; r._aiSpeed=0; }
   carriedMeshSync109(r);
-  if(remain<=0.05){ w.phase='unload'; w.truckState='unload'; w.loadT=0; w.bedTilt=0; w.bedSlide=0; w.crew110=dirtCrewBuild110(); if(r.isPlayer) notify105('ダートに到着 — 車を降ろして修理します'); } /* [v110] */
+  if(remain<=0.05){ w.phase='unload'; w.truckState='unload'; w.loadT=0; w.bedTilt=0; w.bedSlide=0; w.crew110=dirtCrewBuild110(); if(r.isPlayer) notify105((w.dirtKind138==='grass'?'草地':'ダート')+'に到着 — 車を降ろして修理します'); /* [v138] */ } /* [v110] */
 }
 function truckUnload110(r, w, dt){ /* [v110] ダートで車を降ろす（積むときの逆：荷台が傾いて、車が斜面を滑り降りる） */
-  w.loadT+=dt/3.8; var u=Math.min(1,w.loadT);
+  w.loadT+=dt/1.9; /* [v115] 降載を2倍速に */ var u=Math.min(1,w.loadT);
   var sm=function(x){ x=THREE.MathUtils.clamp(x,0,1); return x*x*(3-2*x); };
   var env=Math.min(sm(u/0.18), 1-sm((u-0.84)/0.16));
   w.bedTilt=0.23*env; w.bedSlide=1.2*env;
@@ -9977,12 +11111,12 @@ function truckUnload110(r, w, dt){ /* [v110] ダートで車を降ろす（積�
   r.vel.set(0,0,0); if(!r.isPlayer){ r.aiT=((pp.idx/SAMPLES)%1+1)%1; r._off=w.dirtLat; r._aiSpeed=0; }
   carriedMeshSync109(r);
   dirtCrewStep110(r, w, dt);
-  if(w.loadT>=1){ w.bedTilt=0; w.bedSlide=0; r._z=0; r._pitch=0; truckPlace107(w); w.phase='repair'; w.truckState='repair'; w.repairT=0; }
+  if(w.loadT>=1){ w.bedTilt=0; w.bedSlide=0; r._z=0; r._pitch=0; truckPlace107(w); w.phase='repair'; w.truckState='repair'; w.repairT=0; w.repairDur121=3.1; /* [v121] 降ろし1.9秒＋修理3.1秒＝現地修理と同じ5秒（本人の指定） */ }
 }
 function repairStep110(r, w, dt){ /* [v110] ダートで5秒修理する（整備士が作業する） */
   w.repairT=(w.repairT||0)+dt;
   dirtCrewStep110(r, w, dt);
-  if(w.repairT>=5) finishRepair110(r, w);
+  if(w.repairT>=(w.repairDur121||5)) finishRepair110(r, w); /* [v121] */
 }
 function finishRepair110(r, w){ /* [v110] 修理完了：その場から自分で走ってコースへ戻る（ピットへは行かない。順位はその時点のもの） */
   repairCarVisual104(r);
@@ -9998,7 +11132,7 @@ function finishRepair110(r, w){ /* [v110] 修理完了：その場から自分�
   w.phase='done'; w.truckState='leaving'; w.leaveProg=w.tProg; w.leaveSpd=0; w.leaveDir=w.dir||1; w.leaveFrom=w.tProg; w.leaveSide=w.dirtSide; w.doneT=0;
 }
 function truckUnload107(r, w, dt){ /* [v107] スロットで車を荷台から地面へ降ろす */
-  w.loadT+=dt/2.2; var k=Math.min(1,w.loadT); k=k*k*(3-2*k);
+  w.loadT+=dt/1.1; /* [v115] 2倍速 */ var k=Math.min(1,w.loadT); k=k*k*(3-2*k);
   var gp=pathPoint107(w.boxProg, w.tLat);
   r.pos.set(w.fromPos.x+(gp.x-w.fromPos.x)*k, w.fromPos.y+(gp.y-w.fromPos.y)*k, w.fromPos.z+(gp.z-w.fromPos.z)*k);
   var dh=gp.heading-w.fromHeading; while(dh>Math.PI)dh-=2*Math.PI; while(dh<-Math.PI)dh+=2*Math.PI;
@@ -10329,7 +11463,7 @@ function scDeploy103(){
   SC103.on=true; SC103.until=raceTime+240; SC103.repairAt=raceTime+3; SC103.pendingRepair=[]; SC103._clearSent109=false; SC103.minUntil109=raceTime+10; /* [v109] 終了条件は「全車の回収完了」。最低10秒は出続ける。240秒は万一の保険 */
   scClearDebris103(); /* 部品はマーシャルが回収する */
   racers.forEach(function(r){ if(r._dnf&&!r._rejoin103&&!r.isPlayer&&!r._pitWait105){ r._gone=true; if(r.mesh) r.mesh.visible=false; } /* 加害側の残骸は撤去（回収トラックで運ぶ車は残す）[v107] */
-    if(r._rejoin103) SC103.pendingRepair.push(r); r._scPit103=false; r._scOwe103=null; });
+    if(r._rejoin103) SC103.pendingRepair.push(r); r._scPit103=false; r._scOwe103=null; r._scLost116=false; r._scRecov118=false; }); /* [v118] */ /* [v116] */
   var run=racers.filter(function(r){ return !r._dnf&&!r.finished&&inRace(r); });
   run.sort(function(a,b){ return b.progress-a.progress; });
   SC103.order=run.slice();
@@ -10379,19 +11513,21 @@ function scStep103(dt){
     SC103.mesh.position.set(p0.x,p0.y,p0.z); SC103.mesh.rotation.set(0,Math.atan2(t0.x,t0.z),0);
     if(SC103.mesh.userData.bar) SC103.mesh.userData.bar.material.color.setHex(Math.floor(raceTime*2.4)%2?0xff8c1a:0x552f00); }
   /* 速度制限 [v111] 隊列は60km/h、隊列の外は追いつくために最大200km/h（scCap111） */
-  if(!player._dnf&&!player.finished&&!player._scPit103){ var capP=scCap111(player); var ps=Math.hypot(player.vel.x,player.vel.z);
+  if(!player._dnf&&!player.finished&&!(player._inPit||player._pitAuto||player._pitStop)){ var capP=scCap111(player); /* [v117] ピットを出たらSCの速度制限を戻す */ var ps=Math.hypot(player.vel.x,player.vel.z);
     if(ps>capP){ var k=capP/ps; player.vel.x*=k; player.vel.z*=k; } }
-  racers.forEach(function(r){ if(!r.isPlayer&&!r._netDrive&&!r._scPit103) r._cap=Math.min(r._cap||999,scCap111(r)); });
+  racers.forEach(function(r){ if(!r.isPlayer&&!r._netDrive&&!(r._inPit||r._pitting||r._pitStop)) r._cap=Math.min(r._cap||999,scCap111(r)); }); /* [v117] */
   /* 追い越し禁止：出動時の順序を守る */
   if(SC103.order){ var ord=SC103.order;
+    var _spd116=function(x){ return x.isPlayer?Math.hypot(x.vel.x,x.vel.z):(x._aiSpeed||0); }; /* [v116] */
+    ord.forEach(function(x){ if(x&&(x._dnf||x._pitWait105||_spd116(x)<7)) x._scLost116=true; if(x&&(x._dnf||x._pitWait105)) x._scRecov118=true; }); /* [v118] クラッシュ・回収した車は復帰後に順位を戻してもペナルティなし */ /* [v116] SC中にクラッシュ・回収した車は順位保護を失う（復帰後に抜かれていてもペナルティなし） */
     for(var i=0;i<ord.length;i++){ var r=ord[i]; if(!r||r._dnf||r.finished) continue;
       if(r._inPit||r._pitting||r._pitAuto||r._pitStop) r._scPit103=true;
-      if(r._scPit103||r._scOwe103) continue;
-      for(var j=i-1;j>=0;j--){ var a=ord[j]; if(!a||a._dnf||a.finished||a._scPit103) continue;
+      if(r._scPit103||r._scOwe103||r._scRecov118) continue; /* [v118] 回収から復帰した車は順位返しの対象外 */
+      for(var j=i-1;j>=0;j--){ var a=ord[j]; if(!a||a._dnf||a.finished||a._scPit103||a._scLost116||_spd116(a)<7) continue; /* [v116] 止まっている車を抜くのは可 */
         if(r.progress>a.progress+2){ r._scOwe103={to:a,until:raceTime+5}; if(r.isPlayer) notify105('セーフティカー中の追い越し — 5秒以内に順位を戻してください'); } /* [v105] */
         break; } }
     for(var k2=0;k2<ord.length;k2++){ var r2=ord[k2]; if(!r2||!r2._scOwe103) continue; var o2=r2._scOwe103.to;
-      if(!o2||o2._dnf||o2.finished||o2.progress>r2.progress+0.5){ r2._scOwe103=null; }
+      if(!o2||o2._dnf||o2.finished||o2._scLost116||r2._scRecov118||_spd116(o2)<7||o2.progress>r2.progress+0.5){ r2._scOwe103=null; } /* [v118] */ /* [v116] */
       else if(raceTime>r2._scOwe103.until){ r2._scOwe103=null; addPenalty103(r2,'time',5,'セーフティカー中の追い越し'); }
       else if(!r2.isPlayer){ var os2=o2.isPlayer?Math.hypot(o2.vel.x,o2.vel.z):(o2._aiSpeed||0); r2._cap=Math.min(r2._cap||999,Math.max(4,os2*0.94)); } } }
   if((scClearReady109()&&raceTime>=(SC103.minUntil109||0))||raceTime>=SC103.until){ /* [v109] 回収が全部終わったらSC終了（レース再開が運搬中に来る問題の解消） */
@@ -10447,10 +11583,10 @@ function settleWreck(r){
   r._aiSpeed=0;
   if(r._fault103!=='self'){ /* [v105→v106] 被害者と相打ちはピットで待機し、元の順位で合流する */
     pitWaitStart105(r,false);
-    if(r.isPlayer) notify105('大クラッシュ — ピットへ運んで修理します');
+    if(r.isPlayer) notify105('大クラッシュ — コース脇の草地へ運んで修理します'); /* [v138] */
   } else { /* [v106] 加害側もピットから出発する形に統一（本人の決定）。ペナルティは別途かかる */
     pitWaitStart105(r,true);
-    if(r.isPlayer) notify105('大クラッシュ — ピットへ運んで修理します');
+    if(r.isPlayer) notify105('大クラッシュ — コース脇の草地へ運んで修理します'); /* [v138] */
   }
   rcOnDNF103(r,'crash');
 }
@@ -10499,6 +11635,45 @@ function contactSpin92(r,lon,cr){ /* [v92] レベル1専用：スピンを接触
   if(r.isPlayer){ r._spin=sp; if(Math.abs(sp)>1.4) r._midT=1.2; }
   else { r._yawv=sp; r._wreck=Math.min(1.6,0.9+Math.abs(sp)*0.2); r._wk=1; } /* AI は midCrash と同様にレック状態にも入る（[v47] の「強く当たった側はレック状態に入る」を保存） */
 }
+/* ================= [v114] イエローフラッグ =================
+   事故（大クラッシュ・中クラッシュ）の現場の手前150m〜通過までは100km/hに自動で制限する（本人の指定）。
+   大クラッシュは事故車がダートへ運ばれるまで、中クラッシュは事故車が復帰して走り去るまで */
+var YF114={list:[]};
+function yfRegister114(r, kind){
+  YF114.list.push({prog:r.progress, car:r, kind:kind, t0:raceTime});
+  if(!r.isPlayer){ var g=(r.progress-player.progress)%TRACK_LEN; if(g<0)g+=TRACK_LEN; if(g>0&&g<600) notify105('イエローフラッグ — この先で事故'); }
+}
+function yfActive114(ic){
+  var r=ic.car;
+  if(!r||r.finished||r._gone) return false;
+  if(ic.kind==='big'){ var w=r._pitWait105; if(!w) return false; return (w.phase==='wait'||w.phase==='load'||w.phase==='turn'||w.phase==='carry'); }
+  if(raceTime-ic.t0>30) return false;
+  var c=sampleAt(r.idx), n=normalAt(r.idx), lat=Math.abs((r.pos.x-c.x)*n.x+(r.pos.z-c.z)*n.z);
+  var sp=r.isPlayer?Math.hypot(r.vel.x,r.vel.z):(r._aiSpeed||0);
+  if(sp<12){ ic.prog=r.progress; return lat<=halfAtIdx(r.idx)+2.0; } /* 止まっている間、現場は車の位置 */
+  if(raceTime-ic.t0<2.5) return true; /* 滑っている間 */
+  return Math.abs(r.progress-ic.prog)<=25; /* 走り去ったら解除 */
+}
+function yfCap114(r){ /* イエローフラッグ区間での上限（m/s）。区間外は 999 */
+  var cap=999;
+  for(var i=0;i<YF114.list.length;i++){ var ic=YF114.list[i]; if(ic.car===r||!ic._on114) continue;
+    var g=(ic.prog-r.progress)%TRACK_LEN; if(g<0)g+=TRACK_LEN;
+    if(g>0&&g<=150) cap=27.8; }
+  return cap;
+}
+function yfStep114(dt){
+  for(var i=YF114.list.length-1;i>=0;i--){ var ic=YF114.list[i]; ic._on114=yfActive114(ic); if(!ic._on114) YF114.list.splice(i,1); }
+  if(!player._dnf&&!player.finished){ var capP=yfCap114(player);
+    if(capP<999){ var ps=Math.hypot(player.vel.x,player.vel.z); if(ps>capP){ var k=capP/ps; player.vel.x*=k; player.vel.z*=k; } } }
+  racers.forEach(function(r){ if(!r.isPlayer&&!r._netDrive){ var c=yfCap114(r); if(c<999) r._cap=Math.min(r._cap||999,c); } });
+  var bd=document.getElementById('yfBadge114');
+  if(bd){ var pg=1e9;
+    for(var j=0;j<YF114.list.length;j++){ var ic2=YF114.list[j]; if(!ic2._on114||ic2.car===player) continue;
+      var g2=(ic2.prog-player.progress)%TRACK_LEN; if(g2<0)g2+=TRACK_LEN; if(g2<pg) pg=g2; }
+    if(pg<=300){ bd.style.display='flex'; var tx=bd.children[1]; if(tx) tx.textContent=(pg<=150)?'イエローフラッグ — 100km/h制限中':'この先イエローフラッグ — 事故あり';
+      if(bd.children[0]) bd.children[0].style.opacity=(Math.floor(raceTime*2)%2)?'1':'0.25'; }
+    else if(bd.style.display!=='none') bd.style.display='none'; }
+}
 function midCrash(r,impact,sg,nx,nz){ /* [v80] 中間の衝突：スピンしてコース外へ滑るが、リタイアにはならない。自力で復帰できる */
   if(crashLevel===0||r._dnf||r.finished||(r._rollT||0)>0||r._netOff) return;
   var push=Math.min(5,1.5+impact*0.3);
@@ -10507,6 +11682,7 @@ function midCrash(r,impact,sg,nx,nz){ /* [v80] 中間の衝突：スピンして
   else { r._yawv=sg*Math.min(6.0,2.2+impact*0.36); r._wreck=Math.min(1.6,0.9+impact*0.05); r._wk=1;
     r._aiSpeed=Math.max(3,(r._aiSpeed||0)*0.5); }
   r._crashT=Math.max(r._crashT||0,2);
+  yfRegister114(r,'mid'); /* [v114] 中クラッシュもイエローフラッグの対象（本人の指定） */
 }
 function spinCarDir(r,imp,sg){ /* [v47] 作り替え：スピンは強い衝突のときだけ、回転は最大でも約150°/秒までに抑える（旧：最大9rad/s） */
   r._crashT=Math.max(r._crashT||0,2);
@@ -10595,18 +11771,18 @@ function collideAll(dt){
   /* [v72] [v41] の「クラッシュ後は路内へ引き戻す」処理は廃止（蒼介の指示：クラッシュ後はダートに入ってもよい） */
   /* [v40] ピットボックスで止まったらタイヤ交換を開始 */
   var _pf2=player.idx/SAMPLES; if(_pf2>0.5)_pf2-=1;
-  if(inRun()&&!player._pitStop&&!player._pitDone&&player._pitAuto&&Math.abs(_pf2)<0.0026){ /* [v49] 交換開始は自動運転で入った場合だけ（横入りでは始まらない） */ /* [v47] 停止判定の範囲を拡大 */
+  if(inRun()&&!player._pitStop&&!player._pitDone&&player._pitAuto&&_pf2>-0.0026&&_pf2*TRACK_LEN<(player._pitBoxOff138||0)+15){ /* [v49] 交換開始は自動運転で入った場合だけ（横入りでは始まらない） [v138] 前側ボックスでも始まる */
     var _c2=sampleAt(player.idx), _n2=normalAt(player.idx);
     var _sd2=(player.pos.x-_c2.x)*_n2.x+(player.pos.z-_c2.z)*_n2.z;
     var _vf2=player.vel.x*Math.sin(player.heading)+player.vel.z*Math.cos(player.heading);
-    if(_sd2*COURSES[courseIdx].pitSide>Math.abs(pitWorkLat109(player.idx))-1.9&&Math.abs(_vf2)<0.7){ /* [v47] [v109] 交換は右サイド（作業レーン）で止まったときだけ始まる */
-      player._pitT=(player._pitT||0)+dt;
+    if(_sd2*COURSES[courseIdx].pitSide>Math.abs(pitWorkLat109(player.idx))-2.6 /* [v138] 前側ボックスでは寄せ切りが浅くても交換を始める */&&Math.abs(_vf2)<0.7){ /* [v47] [v109] 交換は右サイド（作業レーン）で止まったときだけ始まる */
+      player._pitT=(player._pitT||0)+dt; /* [v138] 前に車がいても順番待ちせず交換を始める */
       if(player._pitT>0.15){ player._pitT=0; var _sv103=penServeTime103(player); /* [v103] タイム系ペナルティは停止して消化（消化中はタイヤ作業なし＝停止時間が延びる） */
         if(_sv103===0&&penServeDT103(player)){ player._pitDone=true; notify105('ドライブスルーを消化しました'); } /* [v105] */
         else { player._pitStop=true; player._pitTimer=2.4+_sv103; player._pitTotal110=player._pitTimer; /* [v110] */ showPitBox(true); updatePitBox(player._pitTimer); if(_sv103>0) notify105('ペナルティ消化中 — 先に '+_sv103+'秒停止してからタイヤ交換'); } } /* [v105] */
     } else player._pitT=0;
   }
-  if(Math.abs(_pf2)>0.04) player._pitDone=false; /* [v48] 区間短縮に合わせる */
+  if(Math.abs(_pf2)>0.04){ player._pitDone=false; player._pitBoxOff138=null; } /* [v48] 区間短縮に合わせる [v138] ボックス予約も解除 */
   player.mesh.position.x=player.pos.x; player.mesh.position.z=player.pos.z;
 }
 /* AI: follow spline */
@@ -10626,28 +11802,43 @@ function updateAI(r,dt){
         var _gap=_ref?(_ref.progress-r.progress):0;
         var _tgtA=THREE.MathUtils.clamp(1.035+_gap*0.00045,0.92,1.14); /* [v57] 適応を強くする：同ペースでも約+3.5%を狙い、上限も引き上げ（5台で2〜3位争いのイメージ） */
         r._adapt=(r._adapt==null)?_tgtA:r._adapt+(_tgtA-r._adapt)*Math.min(1,dt*0.5);
-        _lvM=r._adapt; _lvCF=r._adapt; }
+        _lvM=r._adapt; _lvCF=r._adapt*0.80; } /* [v118] ブレーキ強化分だけコーナー係数を抑える */
     }
     var targetSpeed=MAX_SPEED*(r.aiSkill*_lvM+rb);
     var spc=TRACK_LEN/SAMPLES;
     var lookN=Math.max(16,Math.min(170,Math.round(((r._aiSpeed||30)*1.7)/spc)));
     var baseI=Math.floor(r.aiT*SAMPLES), mxA=0;
-    for(var li=4;li<lookN;li+=3){ var av=curvature[(baseI+li)%SAMPLES]; if(av>mxA) mxA=av; }
+    /* [v118] ブレーキングプロファイル：先のコーナーごとに「その距離で許される速度」
+       sqrt(vC^2+2*a*d) を求め、その最小値を上限にする。旧方式はコーナーが先読み窓に
+       入った瞬間にコーナー速度まで落として手前を這っていた（ブレーキが早すぎた） */
+    var _kCF=r.aiCf*_lvCF*tireGripMul(r.tire), _brk=LV_BRK[aiLevel], _profCap=1e9;
+    var _scanN=Math.min(SAMPLES-1,Math.round(320/spc));
+    for(var li=4;li<_scanN;li+=4){
+      var av=curvature[(baseI+li)%SAMPLES];
+      var av2=curvature[(baseI+li+2)%SAMPLES]; if(av2>av) av=av2;
+      if(li<lookN&&av>mxA) mxA=av;
+      var kap=av/(12*spc);
+      if(kap>0.0095){ var vC=Math.sqrt(16/Math.max(0.002,kap-0.008))*_kCF;
+        var allow=Math.sqrt(vC*vC+2*_brk*(li*spc));
+        if(allow<_profCap) _profCap=allow; }
+    }
     var kappa=mxA/(12*spc);
-    if(kappa>0.0095){ var vC=Math.sqrt(16/Math.max(0.002,kappa-0.008))*r.aiCf*_lvCF*tireGripMul(r.tire); /* [v48] 適応時はコーナー速度にも係数をかける */ if(vC<targetSpeed) targetSpeed=vC; } /* [v40] タイヤのグリップ */
     if(r._ers===undefined) r._ers=100; /* [v39] AIのERS */
     r._ersOn=false; /* [v46] */
     if(kappa<0.004&&r._ers>25&&targetSpeed>60){ targetSpeed=Math.min(97,targetSpeed+9); r._ers=Math.max(0,r._ers-16*dt); r._ersOn=true; }
-    else if((r._aiSpeed||0)>targetSpeed+3) r._ers=Math.min(100,r._ers+22*dt);
+    if(_profCap<targetSpeed) targetSpeed=_profCap; /* [v118] */
+    if(!r._ersOn&&(r._aiSpeed||0)>targetSpeed+3) r._ers=Math.min(100,r._ers+22*dt);
     tireStep(r.tire,dt,THREE.MathUtils.clamp(mxA*1.5,0.05,1.3),r._aiSpeed||0); /* [v40] AIのタイヤ摩耗・温度 */
     /* [v40] AIのピットイン判断と実行 */
     if(!r._pitting&&!r._pitStop&&r.lap<TOTAL_LAPS-1&&raceTime>30&&(r.aiT>0.90||r.aiT<0.02)&&((tireWearOn&&r.tire.wear>80)||penHas103(r,'dt')||penHas103(r,'sg'))) r._pitting=true; /* [v103] ペナルティ消化目的のピットも許可 */
     if(r._pitting){
       var pfr=r.aiT; if(pfr>0.5)pfr-=1;
-      if(!r._pitStop&&!r._pitDone&&Math.abs(pfr)<0.0045){ /* [v47] */ var _svA103=penServeTime103(r); if(_svA103===0&&penServeDT103(r)){ r._pitDone=true; } else { r._pitStop=true; r._pitTimer=2.4+_svA103; r._pitTotal110=r._pitTimer; /* [v110] */ } } /* [v103] AIも同じ消化ルール */ /* [v48] 即ゼロ停止はやめ targetSpeed=0 の減速で止まる（再停止防止は_pitDone） */
+      var _tgtB138=pitPickBox138(r); /* [v138] AIも埋まっていたら前側のボックスへ（待たない） */
+      var _posB138=pfr*TRACK_LEN;
+      if(!r._pitStop&&!r._pitDone&&_posB138>=_tgtB138-2.3&&_posB138<_tgtB138+30){ var _svA103=penServeTime103(r); if(_svA103===0&&penServeDT103(r)){ r._pitDone=true; } else { r._pitStop=true; r._pitTimer=2.4+_svA103; r._pitTotal110=r._pitTimer; /* [v110] */ } } /* [v103] AIも同じ消化ルール */
       if(r._pitStop){ targetSpeed=0; r._pitTimer-=dt; if(r._pitTimer<=0){ r._pitStop=false; r._pitDone=true; r.tire=freshTire((TOTAL_LAPS-r.lap>=4)?'M':'S'); repairCarVisual104(r); } } /* [v104] AI もピットで修理 */
-      else if(pfr<0){ var _pd=-pfr*TRACK_LEN; targetSpeed=Math.min(targetSpeed,Math.max(5,_pd*0.55)); } /* [v48] 制限速度は廃止し、ボックスまでの距離に比例した速度まで落とす */
-      if(pfr>0.03){ r._pitting=false; r._pitDone=false; } /* [v48] 区間短縮に合わせて終了判定も手前に */
+      else if(_posB138<_tgtB138){ var _pd=_tgtB138-_posB138; targetSpeed=Math.min(targetSpeed,Math.max(_pd>8?7:3,_pd*0.55)); if(_tgtB138>0) targetSpeed=Math.min(targetSpeed,10); } /* [v138] 止まっている車の横を通過レーンで抜ける */
+      if(pfr>0.03){ r._pitting=false; r._pitDone=false; r._pitBoxOff138=null; } /* [v48] 区間短縮に合わせて終了判定も手前に */
     }
     if(r._cap) targetSpeed=Math.min(targetSpeed,r._cap);
     { var _cs=r._aiSpeed||0, _df=targetSpeed-_cs; /* [v40] AIの加減速をプレイヤー並みに制限（発進直後にAIだけ急加速して追突・スピンを起こさない） */
@@ -10668,11 +11859,13 @@ function updateAI(r,dt){
   var cap=0,tg=r.aiOffset;
   if(r._pitting){ var _pfB=r.aiT; if(_pfB>0.5)_pfB-=1; /* [v110] 右（作業レーン）へ寄せるのはボックス直前だけ。それまでは左（通過レーン） */
     var _wL110=pitWorkLat109(i0), _tL110=pitThroughLat109(i0);
-    if(_pfB<0){ var _dS110=-_pfB*TRACK_LEN; var _mx110=THREE.MathUtils.clamp((24-_dS110)/18,0,1); _mx110=_mx110*_mx110*(3-2*_mx110); tg=_tL110+(_wL110-_tL110)*_mx110; }
-    else if(_pfB<0.006){ var _mx210=1-THREE.MathUtils.clamp(_pfB*TRACK_LEN/20,0,1); tg=_tL110+(_wL110-_tL110)*_mx210; }
+    var _tgtL138=r._pitBoxOff138||0, _posL138=_pfB*TRACK_LEN, _dL138=_tgtL138-_posL138; /* [v138] 目標ボックス基準 */
+    if(_tgtL138>0)_tL110-=COURSES[courseIdx].pitSide*1.0; /* [v138] 追い越すときは内側寄り */
+    if(_dL138>2){ var _mx110=(_tgtL138>0)?THREE.MathUtils.clamp((14-_dL138)/12,0,1):THREE.MathUtils.clamp((24-_dL138)/18,0,1); _mx110=_mx110*_mx110*(3-2*_mx110); tg=_tL110+(_wL110-_tL110)*_mx110; }
+    else if(_posL138<_tgtL138+35){ var _mx210=1-THREE.MathUtils.clamp((_posL138-_tgtL138)/20,0,1); tg=_tL110+(_wL110-_tL110)*_mx210; }
     else tg=_tL110; }
   var dodging=false; /* [v57] */
-  if(inRun()){ racers.forEach(function(o){ if(o===r||o.finished) return; var d=o.progress-r.progress; // [v3] ウイニングラン中もAI同士の回避・追い越しを続ける
+  if(inRun()){ racers.forEach(function(o){ if(o===r||o.finished) return; if(r._pitting&&(o._pitStop||o._pitting||o._pitAuto)) return; /* [v138] ピット内では回避でコース側へ引っ張られたり止まったりしない */ var d=o.progress-r.progress; // [v3] ウイニングラン中もAI同士の回避・追い越しを続ける
     if(d>0&&d<12){ var lat=(o.pos.x-r.pos.x)*n.x+(o.pos.z-r.pos.z)*n.z;
       if(Math.abs(lat)<3.4){ tg=Math.max(-5.5,Math.min(5.5,r._off+(lat>0?-4.2:4.2))); dodging=true; if(d<8&&Math.abs(lat)<2.2) cap=o.vel.length()*0.97; } } }); } /* [v57] 避け幅と反応を強くし、横に並んだら速度キャップを外して抜けるようにした（旧は前車の97%に張り付いて団子になっていた） */ /* [v40] 追突防止の速度キャップを10m手前から効かせる（グリッド発進時の多重追突対策） */
   if(r._wreck>0){ r._wreck-=dt; cap=7; } else if(r._wk){ r._wk=0; r._yaw-=TAU*Math.round((r._yaw||0)/TAU); }
@@ -10716,6 +11909,7 @@ function finishRace(){
   document.getElementById('winSub').textContent=(pb?'ハイスコア '+fmt(pb)+' ／ ':'')+'タイム '+fmtPen110(player, player.finishTime)+' ／ ベストラップ '+fmt(player.bestLap); /* [v110] */
   renderWinPanel(); // [v3] 順位表は画面隅の小さなパネルに表示（中央の大きな結果画面は出さない）
   document.getElementById('winPanel').classList.remove('hidden');
+  showSpectateBtn(); /* [v117] ゴール後も観戦できるように（リタイア時だけ出ていた） */
   showMsg(winFinalPos===1?'WINNER!':'FINISH',winFinalPos+' 位でゴール — ウイニングラン中');
   setTimeout(function(){ if(state==='winrun') showMsg('',''); },2400);
   beep(523,0.15,0); beep(659,0.15,0.16); beep(784,0.3,0.32); beep(1046,0.34,0.48); // [v13] ファンファーレを1音追加
@@ -10813,6 +12007,7 @@ var _standT=0;
 function tickStandings(dt){ /* [v30] 0.3秒ごとに順位を更新（ウイニングラン中は従来表示） */
   if(document.getElementById('winPanel').classList.contains('hidden')) return;
   if(state!=='race'&&state!=='count'&&state!=='winrun') return;
+  if(_winScroll117.pid!=null||performance.now()<_winScroll117.until){ _standT=0; return; } /* [v117] スクロール中は再描画しない（指の下で内容が跳ねない・ジェスチャが切れない） */
   _standT+=dt; if(_standT<0.3) return; _standT=0;
   if(state==='winrun') renderWinPanel(); else renderStandings();
 }
@@ -10944,8 +12139,8 @@ function updateTireHUD(){ /* [v40] タイヤ表示（種類・温度・摩耗・
   var ntxt='次: '+nextComp+' '+COMPOUNDS[nextComp].n; if(nx&&nx.textContent!==ntxt) nx.textContent=ntxt;
   if(bn){ var bt='TYRE '+nextComp; if(bn.textContent!==bt) bn.textContent=bt; }
 }
-function showPitBox(on){ var pb=document.getElementById('pitBox'); if(pb) pb.classList.toggle('hidden',!on); if(on){ var t=document.getElementById('pitTitle'); if(t) t.textContent='タイヤ交換中'; var bw=document.getElementById('pitBarWrap'); if(bw) bw.style.display=''; } }
-function showPitAuto(txt){ var pb=document.getElementById('pitBox'); if(!pb) return; var t=document.getElementById('pitTitle'); if(t) t.textContent=txt; var bw=document.getElementById('pitBarWrap'); if(bw) bw.style.display='none'; pb.classList.remove('hidden'); } /* [v48] ピット自動運転中の表示（タイヤ交換中と同じ枠で状態を見せる） */
+function showPitBox(on){ var pb=document.getElementById('pitBox'); if(pb){ pb.classList.toggle('hidden',!on); pb.classList.remove('compact113'); } if(on){ var t=document.getElementById('pitTitle'); if(t) t.textContent='タイヤ交換中'; var bw=document.getElementById('pitBarWrap'); if(bw) bw.style.display=''; } }
+function showPitAuto(txt){ var pb=document.getElementById('pitBox'); if(!pb) return; var t=document.getElementById('pitTitle'); if(t) t.textContent=txt; var bw=document.getElementById('pitBarWrap'); if(bw) bw.style.display='none'; pb.classList.add('compact113'); pb.classList.remove('hidden'); } /* [v48] ピット自動運転中の表示 [v113] 自動運転中は小さい枠で出す（大きな枠が視界を塞がないように） */
 function updatePitBox(remain){ var bar=document.getElementById('pitBar'); if(bar) bar.style.width=Math.max(0,Math.min(100,(1-remain/2.4)*100))+'%'; }
 function updateHUD(dt,vF){
   tickStandings(dt); /* [v30] */
@@ -11194,6 +12389,7 @@ function frame(now){
       if(inRun()) cpSweep83(dt); /* [v83] チェックポイント通過時刻の記録 */
       if(inRun()) rcSweep103(dt); /* [v103] レースコントロール判定 */
       scStep103(dt); /* [v103] セーフティカー */
+      yfStep114(dt); /* [v114] イエローフラッグの速度制限と表示 */
       pitWaitStep105(dt); /* [v105] ピット待機の解放判定 */
       crewStep107(dt); /* [v107] ピットクルーのアニメーション */
       updateCamera(dt);
@@ -11270,7 +12466,7 @@ applyAutoAccel();
 /* ============================== [v56] 設定画面 ==============================
    個人設定（タイヤ／操作方法／カメラ／近接マップ範囲／AUTOアクセル初期設定／音量）をここに集約。
    タイトル・ポーズ・オンライン（メニュー／ロビー）の各ボタンから開ける。バージョンもここに表示する */
-var GAME_VERSION='v111'; /* [v95] */
+var GAME_VERSION='v138'; /* [v95] */
 function openSettings(){ var sc=document.getElementById('settingsCard'); if(sc) sc.classList.remove('hidden'); }
 function closeSettings(){ var sc=document.getElementById('settingsCard'); if(sc) sc.classList.add('hidden'); }
 ['btnSettings','btnPauseSettings','btnNetSettings','btnLobbySettings'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ initAudio(); openSettings(); }); });
@@ -11392,7 +12588,7 @@ function netOnStart(m){
   if(NET.settings.crash!=null){ crashLevel=NET.settings.crash===true?1:(NET.settings.crash===false?0:Math.max(0,Math.min(2,NET.settings.crash|0))); buildCrashSeg(); } /* [v71] ホストのクラッシュ設定（3段階）を全員に適用 */
   if(NET.settings.jump!=null){ jumpPenalty=NET.settings.jump?1:0; buildJumpSeg(); } /* [v81] ホストのフライング設定を全員に適用 */
   if(NET.settings.pen!=null){ PEN_ON=!!NET.settings.pen; buildPenSeg103(); } /* [v103] ホストのペナルティ設定を全員に適用 */
-  player.tire=freshTire(startComp); nextComp=startComp; player._pitDone=false; player._pitStop=false; /* [v55] 自分の開始タイヤは各自の選択（ロビーで変更可）を必ず適用する */
+  player.tire=freshTire(startComp); nextComp=startComp; player._pitDone=false; player._pitStop=false; player._pitBoxOff138=null; /* [v138] */ /* [v55] 自分の開始タイヤは各自の選択（ロビーで変更可）を必ず適用する */
   var members=m.members||[];
   var slotOfPid={}; members.forEach(function(mb,i){ slotOfPid[mb.id]=(m.grid&&m.grid[mb.id]!=null)?(m.grid[mb.id]|0):i; }); /* [v94] サーバー確定のグリッド割当を優先（無い場合は従来の参加順） */
   NET.mySlot=(slotOfPid[NET.id]!=null)?slotOfPid[NET.id]:0;
@@ -11422,7 +12618,7 @@ function netOnStart(m){
   racers.forEach(function(r){ gridPlace(r,r._slot||0); });
   racers.forEach(function(r){ r._gridX=r.pos.x; r._gridZ=r.pos.z; r._jumped=false; r._pen5=false; r._cpTimes=null; r._cpLast=-1; r._cpProg=undefined; }); /* [v91] フライング判定の基準は自分のスロット位置で取り直す。従来は resetGrid（インデックス順配置）の基準のまま再配置だけ行うため、ゲストは基準が横に5.2mずれて、無入力でもカウント開始直後にフライング判定になっていた */
   var aiComps91=['H','S','M','S'];
-  racers.forEach(function(r,i){ if(!r.isPlayer){ r.tire=freshTire(aiComps91[i%4]); r._pitting=false; r._pitStop=false; r._pitDone=false; r._ers=100; } }); /* [v91] AIのタイヤ・ピット状態・ERSも開始時にリセット（resetGrid と同じ内容。従来 netOnStart では未実施だった） */
+  racers.forEach(function(r,i){ if(!r.isPlayer){ r.tire=freshTire(aiComps91[i%4]); r._pitting=false; r._pitStop=false; r._pitDone=false; r._pitBoxOff138=null; /* [v138] */ r._ers=100; } }); /* [v91] AIのタイヤ・ピット状態・ERSも開始時にリセット（resetGrid と同じ内容。従来 netOnStart では未実施だった） */
   if(m.colors){ racers.forEach(function(r){ var c=m.colors[r._slot||0]; if(c) r.dotColor=c; }); } /* [v44] サーバーが決めたランダム色を全員で一致させる */
   racers.forEach(function(r){ r.finished=false; r.finishTime=0; r._aiSpeed=8; r._push=0; r._pv=0; r._yaw=0; r._yawv=0; r._z=0; r._vz=0; r._crashT=0; r._roll=0; r._pitch=0; r._rollv=0; r._pitchv=0; r._spin=0; r._wreck=0; r._wk=0; r._rollT=0; r._gone=false; r._goneT=null; r._wreckLift=0; if(!r._netOff) r.mesh.visible=true; else r.mesh.visible=false; });
   player.lapStart=0; player.lastLap=0; player.bestLap=0;
